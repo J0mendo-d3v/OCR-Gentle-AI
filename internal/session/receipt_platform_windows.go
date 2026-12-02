@@ -6,6 +6,7 @@
 package session
 
 import (
+	"errors"
 	"fmt"
 	"os"
 
@@ -18,6 +19,14 @@ const gateKeyNoFollow = 0
 
 func openGateKeyReadOnly(path string) (*os.File, error) {
 	return os.OpenFile(path, os.O_RDONLY, 0)
+}
+
+// gateKeyLinkRefused reports whether the destination volume refused the hard
+// link that installs the gate key. ERROR_NOT_SUPPORTED and
+// ERROR_CALL_NOT_IMPLEMENTED already read as errors.ErrUnsupported, so a volume
+// without hard links needs no further mapping here.
+func gateKeyLinkRefused(err error) bool {
+	return errors.Is(err, errors.ErrUnsupported)
 }
 
 func gateKeyOwnedByCurrentUser(path string, _ os.FileInfo) error {
