@@ -55,6 +55,7 @@ type reviewOptions struct {
 	preview                 bool
 	analysis                bool
 	analysisMaxTokensBudget int
+	receiptPath             string
 }
 
 var reviewOpts reviewOptions
@@ -356,6 +357,10 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 			emitErr = finishOutput()
 		}
 	}
+	var receiptErr error
+	if opts.receiptPath != "" {
+		receiptErr = writeReviewReceipt(opts, manifest, diff.ResolveLineNumbers(comments, ag.Diffs()))
+	}
 	if resultErr != nil {
 		q.Restore()
 		// The report has exactly one exit per run. emitRunResult already published
@@ -374,9 +379,43 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 				fmt.Fprintf(os.Stderr, "[ocr] Session: %s (retry with: --resume %s)\n", id, id)
 			}
 		}
-		return errors.Join(resultErr, emitErr)
+		return errors.Join(resultErr, emitErr, receiptErr)
 	}
-	return emitErr
+	return errors.Join(emitErr, receiptErr)
+}
+
+// writeReviewReceipt writes the attestation requested by --receipt. A
+// workspace review has no frozen endpoints, so it writes nothing; the review
+// JSON reports replayable:false instead.
+func writeReviewReceipt(opts reviewOptions, manifest *session.RunManifest, findings []model.LlmComment) error {
+	if opts.receiptPath == "" {
+		return nil
+	}
+	mode := reviewModeFromOptions(opts)
+	if !session.ReceiptableMode(mode) {
+		return nil
+	}
+	if manifest == nil {
+		return errors.New("write receipt: run manifest is unavailable")
+	}
+	if manifest.Input.Mode != mode {
+		return fmt.Errorf("write receipt: run manifest input mode %q does not match review mode %q", manifest.Input.Mode, mode)
+	}
+	receipt, err := session.NewReceipt(manifest, findings, opts.background, time.Now())
+	if err != nil {
+		return fmt.Errorf("write receipt: %w", err)
+	}
+	key, err := session.LoadOrCreateGateKey()
+	if err != nil {
+		return fmt.Errorf("write receipt: %w", err)
+	}
+	if err := receipt.Sign(key); err != nil {
+		return fmt.Errorf("write receipt: %w", err)
+	}
+	if err := session.WriteReceiptFile(opts.receiptPath, &receipt); err != nil {
+		return fmt.Errorf("write receipt: %w", err)
+	}
+	return nil
 }
 
 func resolveReviewMaxTools(templateDefault, cliValue int) int {
