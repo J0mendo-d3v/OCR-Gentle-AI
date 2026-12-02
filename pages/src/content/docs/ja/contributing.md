@@ -123,7 +123,6 @@ PR の説明ではこれらの指示について議論でき、検査の対象�
 
 ```
 open-code-review/
-├── acp/                       # CLI 向けの独立した ACP（Agent Client Protocol）アダプター
 ├── cmd/opencodereview/        # CLI エントリーポイント——引数解析、ディスパッチ
 ├── docs/                      # 各言語の README と貢献ガイド
 ├── imgs/                      # README 用の画像とロゴ
@@ -148,7 +147,6 @@ open-code-review/
 │   ├── tool/                  # ツールレジストリ + provider の実装
 │   └── viewer/                # レビューセッションを閲覧する埋め込み HTTP UI
 ├── pages/                     # 公式サイトのランディングページとドキュメント（独立した React app）
-├── plugins/                   # コーディングエージェントとの連携（Claude Code、Codex、OpenCode など）
 ├── extensions/                # VS Code と IntelliJ IDEA の拡張、共有フロントエンド
 ├── examples/                  # CI レシピ（GitHub Actions、GitLab CI）
 ├── skills/                    # レビューと委譲のスキル定義

@@ -122,7 +122,6 @@ PR 描述可以讨论这些指令，不在检查范围内。
 
 ```
 open-code-review/
-├── acp/                       # 独立的 CLI ACP（Agent Client Protocol）适配器
 ├── cmd/opencodereview/        # CLI 入口——参数解析、分发
 ├── docs/                      # 本地化 README 与贡献指南
 ├── imgs/                      # README 图片与标志
@@ -147,7 +146,6 @@ open-code-review/
 │   ├── tool/                  # 工具注册表 + provider 实现
 │   └── viewer/                # 浏览审查会话的内嵌 HTTP UI
 ├── pages/                     # 官网 Landing Page 与文档（独立 React app）
-├── plugins/                   # 编码代理集成（Claude Code、Codex、OpenCode 等）
 ├── extensions/                # VS Code 与 IntelliJ IDEA 扩展、共享前端
 ├── examples/                  # CI 配方（GitHub Actions、GitLab CI）
 ├── skills/                    # 审查与委托技能定义

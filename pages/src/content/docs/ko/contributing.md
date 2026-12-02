@@ -127,7 +127,6 @@ PR 설명에서는 이러한 지시를 논의할 수 있으며 검사 대상이 
 
 ```
 open-code-review/
-├── acp/                       # CLI용 독립 ACP(Agent Client Protocol) 어댑터
 ├── cmd/opencodereview/        # CLI 진입점 — 플래그 파싱, 디스패치
 ├── docs/                      # 현지화된 README와 기여 가이드
 ├── imgs/                      # README 이미지와 로고
@@ -152,7 +151,6 @@ open-code-review/
 │   ├── tool/                  # 도구 레지스트리와 프로바이더 구현
 │   └── viewer/                # 리뷰 세션을 탐색하는 내장 HTTP UI
 ├── pages/                     # 공식 웹사이트 랜딩 페이지와 문서(별도 React 앱)
-├── plugins/                   # 코딩 에이전트 통합(Claude Code, Codex, OpenCode 등)
 ├── extensions/                # VS Code 및 IntelliJ IDEA 확장과 공유 프런트엔드
 ├── examples/                  # CI 레시피(GitHub Actions, GitLab CI)
 ├── skills/                    # 리뷰 및 위임 스킬 정의

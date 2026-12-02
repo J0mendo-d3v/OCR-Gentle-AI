@@ -35,21 +35,6 @@ cp -R /path/to/open-code-review/skills/open-code-review ~/.claude/skills/
 
 Böylece beceri makinedeki tüm projelerde kullanılabilir.
 
-### Google Antigravity
-
-Her iki beceri için Git 2.41 veya üzeri ve `ocr` komut satırı aracı gerekir.
-
-```bash
-agy plugin install https://github.com/alibaba/open-code-review
-```
-
-Eklentiyi yerel bir OCR deposundan kurmak için deponun kök dizininde `bash .antigravity-plugin/install-local.sh` komutunu çalıştırın (Windows'ta Git Bash kullanın). Betik eklenti dosyalarını `HEAD` üzerinden çıkarıp kurar.
-
-`agy plugin list --json` ile her iki becerinin de kurulu olduğunu doğrulayın. İncelemek istediğiniz projenin dizininde `agy` komutunu çalıştırın. Zaten açık olan bir CLI oturumunda inceleme komutları görünmüyorsa `/skills reload` komutunu çalıştırın.
-
-- `/open-code-review`, değişiklikleri OCR'de yapılandırılan modelle inceler.
-- `/open-code-review-delegate`, değişiklikleri incelemek ve bulguları raporlamak için Antigravity oturumunun modelini kullanır. [Görev devri modunda](https://open-codereview.ai/docs/delegate) yerel `ocr` aracı dosyaları seçer ve inceleme kurallarını sağlar.
-
 ## Beceri ne yapar? {#what-the-skill-does}
 
 SKILL.md bir istemdir: çağıran ajan dosyayı yüklediğinde adımları kendisi yürütür. Tek bir `/open-code-review` (veya eşdeğeri) isteği şu şekilde ilerler:
@@ -81,7 +66,3 @@ SDK, SKILL.md istemini yükler; ajan [Beceri ne yapar?](#what-the-skill-does) b�
 ## Diğer ajan çatıları {#other-agent-frameworks}
 
 Haricî beceri kaydetmeyi destekleyen her çatı SKILL.md dosyasını kullanabilir; dosya, ön bilgi başlığı içeren Markdown'dan ibarettir. Çatınız farklı bir şema beklese bile Markdown gövdesi istem şablonu olarak kullanılabilir.
-
-## Ayrıca bakın {#see-also}
-
-- [Komut (Claude Code eklentisi)](../claude-code/) — aynı becerinin eğik çizgi komutu biçimi.

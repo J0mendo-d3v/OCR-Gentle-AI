@@ -28,14 +28,6 @@ which ocr || npm install -g @alibaba-group/open-code-review
 
 ## 安装 Skill / Command
 
-### Claude Code — Command
-
-```bash
-mkdir -p .claude/commands
-curl -o .claude/commands/delegate-review.md \
-  https://raw.githubusercontent.com/alibaba/open-code-review/main/plugins/open-code-review/claude-code/commands/delegate-review.md
-```
-
 ### 任意 Agent — Skill
 
 ```bash
@@ -163,10 +155,8 @@ Git 以退出码 0 结束后，分块读取并审查整个文件，再删除临�
 | 模式 | 谁调用 LLM？ | 适用场景 |
 |------|-------------|----------|
 | [Agent Skill](../agent-skill/) | OCR | Agent 调用 `ocr review`，OCR 驱动完整审查 |
-| [Command（Claude Code）](../claude-code/) | OCR | Claude Code 中的斜杠命令，OCR 驱动审查 |
 | **委托模式** | 宿主 Agent | OCR 提供脚手架，Agent 驱动审查 |
 
 ## 另请参阅
 
 - [Agent Skill](../agent-skill/) — OCR 代表 Agent 驱动完整审查。
-- [Command（Claude Code）](../claude-code/) — 斜杠命令风格，含自动修复。
