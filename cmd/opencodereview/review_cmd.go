@@ -342,6 +342,18 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 		span.RecordError(resultErr)
 	}
 
+	// The attestation is written and read back before anything is published, so
+	// stdout never reports a review that has none. A failed receipt write aborts
+	// the run here, ahead of every output path.
+	if opts.receiptPath != "" {
+		if receiptErr := writeReviewReceipt(opts, manifest, diff.ResolveLineNumbers(comments, ag.Diffs())); receiptErr != nil {
+			span.SetStatus(codes.Error, receiptErr.Error())
+			span.RecordError(receiptErr)
+			q.Restore()
+			return errors.Join(resultErr, receiptErr)
+		}
+	}
+
 	// A successfully constructed manifest is publishable even when execution or
 	// session delivery failed. Emit it first, then return the independent process
 	// error so JSON consumers retain the complete coverage diagnosis.
@@ -356,10 +368,6 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 			// close remains a fallback for every earlier return and emit failure.
 			emitErr = finishOutput()
 		}
-	}
-	var receiptErr error
-	if opts.receiptPath != "" {
-		receiptErr = writeReviewReceipt(opts, manifest, diff.ResolveLineNumbers(comments, ag.Diffs()))
 	}
 	if resultErr != nil {
 		q.Restore()
@@ -379,9 +387,9 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 				fmt.Fprintf(os.Stderr, "[ocr] Session: %s (retry with: --resume %s)\n", id, id)
 			}
 		}
-		return errors.Join(resultErr, emitErr, receiptErr)
+		return errors.Join(resultErr, emitErr)
 	}
-	return errors.Join(emitErr, receiptErr)
+	return emitErr
 }
 
 // writeReviewReceipt writes the attestation requested by --receipt. A
@@ -396,24 +404,29 @@ func writeReviewReceipt(opts reviewOptions, manifest *session.RunManifest, findi
 		return nil
 	}
 	if manifest == nil {
-		return errors.New("write receipt: run manifest is unavailable")
+		return fmt.Errorf("write receipt %s: run manifest is unavailable", opts.receiptPath)
 	}
 	if manifest.Input.Mode != mode {
-		return fmt.Errorf("write receipt: run manifest input mode %q does not match review mode %q", manifest.Input.Mode, mode)
+		return fmt.Errorf("write receipt %s: run manifest input mode %q does not match review mode %q", opts.receiptPath, manifest.Input.Mode, mode)
 	}
 	receipt, err := session.NewReceipt(manifest, findings, opts.background, time.Now())
 	if err != nil {
-		return fmt.Errorf("write receipt: %w", err)
+		return fmt.Errorf("write receipt %s: %w", opts.receiptPath, err)
 	}
 	key, err := session.LoadOrCreateGateKey()
 	if err != nil {
-		return fmt.Errorf("write receipt: %w", err)
+		return fmt.Errorf("write receipt %s: %w", opts.receiptPath, err)
 	}
 	if err := receipt.Sign(key); err != nil {
-		return fmt.Errorf("write receipt: %w", err)
+		return fmt.Errorf("write receipt %s: %w", opts.receiptPath, err)
 	}
 	if err := session.WriteReceiptFile(opts.receiptPath, &receipt); err != nil {
-		return fmt.Errorf("write receipt: %w", err)
+		return fmt.Errorf("write receipt %s: %w", opts.receiptPath, err)
+	}
+	// Read the attestation back so a silent write failure cannot carry the run
+	// past the point where the review is published.
+	if _, err := session.LoadReceiptFile(opts.receiptPath); err != nil {
+		return fmt.Errorf("write receipt %s: verify written receipt: %w", opts.receiptPath, err)
 	}
 	return nil
 }
