@@ -275,7 +275,6 @@ export const tr: TranslationKeys = {
   "docs.sidebar.telemetry": "Telemetri",
   "docs.sidebar.integrations": "Entegrasyonlar",
   "docs.sidebar.agentSkill": "Ajan becerisi",
-  "docs.sidebar.claudeCode": "Komut (Claude Code)",
   "docs.sidebar.delegate": "Görev devri modu",
   "docs.sidebar.cicd": "CI/CD",
   "docs.sidebar.copilotCli": "Copilot CLI",

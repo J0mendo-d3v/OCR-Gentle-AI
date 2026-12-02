@@ -297,7 +297,6 @@ export const id: TranslationKeys = {
   'docs.sidebar.telemetry': 'Telemetri',
   'docs.sidebar.integrations': 'Integrasi',
   'docs.sidebar.agentSkill': 'Agent Skill',
-  'docs.sidebar.claudeCode': 'Perintah (Claude Code)',
   'docs.sidebar.delegate': 'Mode Delegasi',
   'docs.sidebar.cicd': 'CI/CD',
   'docs.sidebar.copilotCli': 'Copilot CLI',
