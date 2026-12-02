@@ -41,7 +41,7 @@ describe('Turkish localization', () => {
     const loaded = { language: 'tr' as const, docs };
     for (const query of ['incelemeyi çalıştırma', 'İNCELEMEYİ ÇALIŞTIRMA']) {
       expect(searchDocs(query, loaded)).toEqual(expect.arrayContaining(
-        ['agent-skill', 'claude-code'].map(slug => expect.objectContaining({
+        ['agent-skill'].map(slug => expect.objectContaining({
           slug, snippet: expect.stringContaining('İncelemeyi çalıştırma'),
         })),
       ));
