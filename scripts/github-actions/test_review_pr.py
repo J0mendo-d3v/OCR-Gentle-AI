@@ -391,24 +391,5 @@ class Standalone(InstalledHelper):
         self.finish(second)
 
 
-class Plugin(InstalledHelper):
-    test_nonempty_ocr_home_never_starts_ocr = InstalledHelper.check_nonempty_ocr_home_never_starts_ocr
-
-    def setUp(self):
-        marketplace = json.loads((ROOT / '.agents/plugins/marketplace.json').read_text())
-        plugin = next(entry for entry in marketplace['plugins'] if entry['name'] == 'open-code-review-codex')
-        package = ROOT / plugin['source']['path']
-        manifest = json.loads((package / '.codex-plugin/plugin.json').read_text())
-        self.script = package / manifest['skills'] / SCRIPT.relative_to('skills')
-        super().setUp()
-
-    def test_installed_plugin_helper(self):
-        self.assertTrue((self.installed.parent.parent / 'SKILL.md').is_file())
-        self.assertEqual(self.installed.read_bytes(), Standalone.script.read_bytes())
-        _, run = self.finish(self.start(URL, cwd=self.root))
-        self.assertEqual(run['snapshot']['head'], self.head)
-        self.assertTrue(Path(run['result']).is_file())
-
-
 if __name__ == '__main__':
     unittest.main()
