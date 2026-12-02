@@ -5,6 +5,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"time"
@@ -26,7 +27,22 @@ func run() int {
 
 	if err := rootCmd.Execute(); err != nil {
 		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-		return 1
+		return processExitCode(err)
 	}
 	return 0
+}
+
+func processExitCode(err error) int {
+	if err == nil {
+		return 0
+	}
+	// Only `ocr gate` owns codes outside 0/1 (S7). The concrete gate type is
+	// matched rather than any ExitCode implementer, because an exec or git
+	// failure wrapped into a review error also carries a child status, and that
+	// status must not escape as the process status (`review` stays at 0/1, S6).
+	var gateErr *gateExitError
+	if errors.As(err, &gateErr) {
+		return gateErr.ExitCode()
+	}
+	return 1
 }

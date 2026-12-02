@@ -37,7 +37,10 @@ const gateKeySize = 32
 
 // Receipt is the `ocr.review-receipt/v1` payload. Every field is copied from
 // the run manifest or computed from the published findings, so a receipt can
-// only describe an input the review actually ran against.
+// only describe an input the review actually ran against. The findings
+// themselves travel inside the payload, which is what gives `ocr gate --fail-on`
+// an authenticated severity to read; a receipt written before they were included
+// no longer verifies, and failing closed is the intended outcome.
 type Receipt struct {
 	SchemaVersion        string             `json:"schema_version"`
 	Repository           ManifestRepository `json:"repository"`
@@ -50,6 +53,7 @@ type Receipt struct {
 	Provider             string             `json:"provider"`
 	Model                string             `json:"model"`
 	Verdict              string             `json:"verdict"`
+	Findings             []model.LlmComment `json:"findings"`
 	FindingsSHA256       string             `json:"findings_sha256"`
 	Timestamp            string             `json:"timestamp"`
 	HMACSHA256           string             `json:"hmac_sha256,omitempty"`
@@ -90,6 +94,7 @@ func NewReceipt(manifest *RunManifest, findings []model.LlmComment, promptInput 
 	if at.IsZero() {
 		at = time.Now()
 	}
+	published := publishedFindings(findings)
 	return Receipt{
 		SchemaVersion:        ReceiptSchemaVersion,
 		Repository:           manifest.Repository,
@@ -102,9 +107,22 @@ func NewReceipt(manifest *RunManifest, findings []model.LlmComment, promptInput 
 		Provider:             manifest.Execution.Provider,
 		Model:                manifest.Execution.Model,
 		Verdict:              string(manifest.TerminalState),
-		FindingsSHA256:       FindingsSHA256(findings),
+		Findings:             published,
+		FindingsSHA256:       FindingsSHA256(published),
 		Timestamp:            at.UTC().Format(time.RFC3339),
 	}, nil
+}
+
+// publishedFindings is what the signed payload carries: the fields the review
+// publishes, with model-internal Thinking dropped. The finding digest ignores
+// Thinking too, so the digest and the embedded findings agree.
+func publishedFindings(findings []model.LlmComment) []model.LlmComment {
+	published := make([]model.LlmComment, 0, len(findings))
+	for _, finding := range findings {
+		finding.Thinking = ""
+		published = append(published, finding)
+	}
+	return published
 }
 
 // Sign computes the HMAC-SHA256 over the canonical receipt payload and stores
@@ -237,6 +255,17 @@ func GateKeyPath() (string, error) {
 		return "", err
 	}
 	return filepath.Join(dir, GateKeyFile), nil
+}
+
+// LoadGateKey reads the existing local HMAC key without creating it. The gate
+// verifies with this, never with LoadOrCreateGateKey: a key this process invents
+// could not have signed the receipt it is checking.
+func LoadGateKey() ([]byte, error) {
+	path, err := GateKeyPath()
+	if err != nil {
+		return nil, err
+	}
+	return readGateKey(path)
 }
 
 // LoadOrCreateGateKey returns the local HMAC key, creating it with mode 0600

@@ -256,7 +256,7 @@ func TestWriteAndLoadReceiptFile(t *testing.T) {
 	wantKeys := []string{
 		"schema_version", "repository", "resolved_base", "resolved_head", "exact_range",
 		"source_artifact_sha256", "rule_config_sha256", "prompt_input_sha256",
-		"provider", "model", "verdict", "findings_sha256", "timestamp", "hmac_sha256",
+		"provider", "model", "verdict", "findings", "findings_sha256", "timestamp", "hmac_sha256",
 	}
 	if len(raw) != len(wantKeys) {
 		t.Errorf("receipt keys = %v, want exactly %v", raw, wantKeys)
@@ -393,6 +393,154 @@ func TestLoadReceiptFileRejectsMalformedJSON(t *testing.T) {
 	}
 	if _, err := LoadReceiptFile(path); err == nil {
 		t.Fatal("LoadReceiptFile accepted malformed JSON")
+	}
+}
+
+func TestReceiptCarriesPublishedFindings(t *testing.T) {
+	manifest := receiptTestManifest(InputModeRange)
+	findings := []model.LlmComment{{
+		Path:           "a.go",
+		Content:        "unsafe dereference",
+		SuggestionCode: "if p == nil {\n\t\treturn 0\n\t}",
+		ExistingCode:   "return p.x",
+		StartLine:      3,
+		EndLine:        4,
+		Category:       "bug",
+		Severity:       "critical",
+		Thinking:       "internal chain of thought",
+	}}
+	at := time.Date(2026, 8, 7, 12, 0, 0, 0, time.UTC)
+
+	receipt, err := NewReceipt(&manifest, findings, "background", at)
+	if err != nil {
+		t.Fatalf("NewReceipt: %v", err)
+	}
+	if len(receipt.Findings) != 1 {
+		t.Fatalf("receipt findings = %+v, want the finding the review published", receipt.Findings)
+	}
+	want := findings[0]
+	want.Thinking = ""
+	if receipt.Findings[0] != want {
+		t.Errorf("receipt finding = %+v, want %+v without model-internal thinking", receipt.Findings[0], want)
+	}
+	if got, want := receipt.FindingsSHA256, FindingsSHA256(findings); got != want {
+		t.Errorf("findings_sha256 = %q, want the digest of the published findings %q", got, want)
+	}
+	if got, want := receipt.FindingsSHA256, FindingsSHA256(receipt.Findings); got != want {
+		t.Errorf("findings_sha256 = %q, but the embedded findings hash to %q", got, want)
+	}
+
+	data, err := json.Marshal(receipt)
+	if err != nil {
+		t.Fatalf("marshal receipt: %v", err)
+	}
+	if !bytes.Contains(data, []byte(`"findings"`)) {
+		t.Errorf("receipt document has no findings: %s", data)
+	}
+	if bytes.Contains(data, []byte("internal chain of thought")) || bytes.Contains(data, []byte(`"thinking"`)) {
+		t.Errorf("receipt document carries model-internal thinking: %s", data)
+	}
+}
+
+func TestReceiptEncodesEmptyFindingsAsAnArray(t *testing.T) {
+	manifest := receiptTestManifest(InputModeRange)
+	receipt, err := NewReceipt(&manifest, nil, "", time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := json.Marshal(receipt)
+	if err != nil {
+		t.Fatalf("marshal receipt: %v", err)
+	}
+	if !bytes.Contains(data, []byte(`"findings":[]`)) {
+		t.Errorf("receipt without findings did not encode an empty array: %s", data)
+	}
+}
+
+// TestReceiptSignatureCoversFindings proves the findings are inside the signed
+// payload instead of assuming it: the MAC must break for every edit that matters
+// to the gate, and the document must survive a sign/write/load round trip.
+func TestReceiptSignatureCoversFindings(t *testing.T) {
+	manifest := receiptTestManifest(InputModeRange)
+	key := bytes.Repeat([]byte{0x31}, gateKeySize)
+	finding := model.LlmComment{
+		Path: "a.go", Content: "unsafe dereference", StartLine: 1, EndLine: 2,
+		Category: "bug", Severity: "critical",
+	}
+	receipt, err := NewReceipt(&manifest, []model.LlmComment{finding}, "", time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := receipt.Sign(key); err != nil {
+		t.Fatalf("Sign: %v", err)
+	}
+	if err := receipt.Verify(key); err != nil {
+		t.Fatalf("Verify rejected a receipt this test just signed: %v", err)
+	}
+
+	dropped := receipt
+	dropped.Findings = nil
+	if err := dropped.Verify(key); err == nil {
+		t.Error("Verify accepted a receipt whose findings were removed")
+	}
+
+	lowered := receipt
+	lowered.Findings = []model.LlmComment{finding}
+	lowered.Findings[0].Severity = "low"
+	if err := lowered.Verify(key); err == nil {
+		t.Error("Verify accepted a finding whose severity was lowered after signing")
+	}
+
+	path := filepath.Join(t.TempDir(), "review.receipt.json")
+	if err := WriteReceiptFile(path, &receipt); err != nil {
+		t.Fatalf("WriteReceiptFile: %v", err)
+	}
+	loaded, err := LoadReceiptFile(path)
+	if err != nil {
+		t.Fatalf("LoadReceiptFile: %v", err)
+	}
+	if err := loaded.Verify(key); err != nil {
+		t.Fatalf("round-tripped receipt did not verify: %v", err)
+	}
+	if len(loaded.Findings) != 1 {
+		t.Fatalf("round-tripped findings = %+v, want %+v", loaded.Findings, finding)
+	}
+	if loaded.Findings[0] != finding {
+		t.Errorf("round-tripped finding = %+v, want %+v", loaded.Findings[0], finding)
+	}
+	loaded.Findings[0].Content = "rewritten in the written document"
+	if err := loaded.Verify(key); err == nil {
+		t.Error("Verify accepted a finding edited in the written document")
+	}
+}
+
+func TestLoadGateKeyReadsExistingKeyWithoutCreatingOne(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("OCR_HOME", home)
+	if _, err := LoadGateKey(); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("LoadGateKey error = %v, want os.ErrNotExist", err)
+	}
+	if _, err := os.Lstat(filepath.Join(home, GateKeyFile)); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("LoadGateKey created a gate key: %v", err)
+	}
+
+	created, err := LoadOrCreateGateKey()
+	if err != nil {
+		t.Fatalf("LoadOrCreateGateKey: %v", err)
+	}
+	loaded, err := LoadGateKey()
+	if err != nil {
+		t.Fatalf("LoadGateKey: %v", err)
+	}
+	if !bytes.Equal(created, loaded) {
+		t.Error("LoadGateKey returned a different key than the stored one")
+	}
+}
+
+func TestLoadGateKeyRejectsRelativeOCRHome(t *testing.T) {
+	t.Setenv("OCR_HOME", "relative/path")
+	if _, err := LoadGateKey(); err == nil {
+		t.Fatal("LoadGateKey accepted a relative OCR_HOME")
 	}
 }
 

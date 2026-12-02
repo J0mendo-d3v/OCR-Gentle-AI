@@ -78,6 +78,20 @@ func TestReviewReceiptForFrozenCandidates(t *testing.T) {
 			if err := json.Unmarshal(data, &receipt); err != nil {
 				t.Fatalf("unmarshal receipt: %v\n%s", err, data)
 			}
+			var document map[string]json.RawMessage
+			if err := json.Unmarshal(data, &document); err != nil {
+				t.Fatalf("unmarshal receipt document: %v\n%s", err, data)
+			}
+			if _, ok := document["findings"]; !ok {
+				t.Errorf("receipt document has no findings field: %s", data)
+			}
+			if receipt.Findings == nil {
+				t.Error("receipt findings decoded to null, want the findings array")
+			}
+			if receipt.FindingsSHA256 != session.FindingsSHA256(receipt.Findings) {
+				t.Errorf("findings_sha256 = %q, want the digest of the embedded findings %q",
+					receipt.FindingsSHA256, session.FindingsSHA256(receipt.Findings))
+			}
 			if receipt.SchemaVersion != session.ReceiptSchemaVersion {
 				t.Errorf("receipt schema_version = %q, want %q", receipt.SchemaVersion, session.ReceiptSchemaVersion)
 			}
