@@ -18,7 +18,6 @@ import trTelemetry from './tr/telemetry.md';
 import trAgentSkill from './tr/integrations/agent-skill.md';
 import trCicd from './tr/integrations/ci.md';
 import trDelegate from './tr/integrations/delegate.md';
-import trCopilotCli from './tr/integrations/copilot-cli.md';
 import trContributing from './tr/contributing.md';
 import trFaq from './tr/faq.md';
 
@@ -38,7 +37,6 @@ const trDocs: CompleteLocalizedDocs = {
   'agent-skill': trAgentSkill,
   'cicd': trCicd,
   'delegate': trDelegate,
-  'copilot-cli': trCopilotCli,
   'contributing': trContributing,
   'faq': trFaq,
 };

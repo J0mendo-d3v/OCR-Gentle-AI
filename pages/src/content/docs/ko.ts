@@ -20,7 +20,6 @@ import koTelemetry from './ko/telemetry.md';
 import koAgentSkill from './ko/integrations/agent-skill.md';
 import koCicd from './ko/integrations/ci.md';
 import koDelegate from './ko/integrations/delegate.md';
-import koCopilotCli from './ko/integrations/copilot-cli.md';
 import koContributing from './ko/contributing.md';
 import koFaq from './ko/faq.md';
 
@@ -40,7 +39,6 @@ const koDocs: CompleteLocalizedDocs = {
   'agent-skill': koAgentSkill,
   'cicd': koCicd,
   'delegate': koDelegate,
-  'copilot-cli': koCopilotCli,
   'contributing': koContributing,
   'faq': koFaq,
 };

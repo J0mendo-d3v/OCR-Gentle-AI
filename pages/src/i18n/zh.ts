@@ -301,7 +301,6 @@ export const zh: TranslationKeys = {
   'docs.sidebar.agentSkill': 'Agent Skill',
   'docs.sidebar.delegate': '委托模式',
   'docs.sidebar.cicd': 'CI/CD',
-  'docs.sidebar.copilotCli': 'Copilot CLI',
   'docs.sidebar.contributing': '贡献',
   'docs.sidebar.faq': 'FAQ',
   'docs.sidebar.chatgptPreview': 'ChatGPT 登录预览版',

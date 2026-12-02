@@ -20,7 +20,6 @@ import jaTelemetry from './ja/telemetry.md';
 import jaAgentSkill from './ja/integrations/agent-skill.md';
 import jaCicd from './ja/integrations/ci.md';
 import jaDelegate from './ja/integrations/delegate.md';
-import jaCopilotCli from './ja/integrations/copilot-cli.md';
 import jaContributing from './ja/contributing.md';
 import jaFaq from './ja/faq.md';
 
@@ -40,7 +39,6 @@ const jaDocs: CompleteLocalizedDocs = {
   'agent-skill': jaAgentSkill,
   'cicd': jaCicd,
   'delegate': jaDelegate,
-  'copilot-cli': jaCopilotCli,
   'contributing': jaContributing,
   'faq': jaFaq,
 };
