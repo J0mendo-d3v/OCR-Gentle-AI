@@ -299,7 +299,6 @@ export const id: TranslationKeys = {
   'docs.sidebar.agentSkill': 'Agent Skill',
   'docs.sidebar.delegate': 'Mode Delegasi',
   'docs.sidebar.cicd': 'CI/CD',
-  'docs.sidebar.copilotCli': 'Copilot CLI',
   'docs.sidebar.contributing': 'Kontribusi',
   'docs.sidebar.faq': 'FAQ',
   'docs.sidebar.chatgptPreview': 'Masuk dengan ChatGPT (Pratinjau)',

@@ -299,7 +299,6 @@ export const vi: TranslationKeys = {
   'docs.sidebar.agentSkill': 'Agent Skill',
   'docs.sidebar.delegate': 'Chế độ ủy quyền',
   'docs.sidebar.cicd': 'CI/CD',
-  'docs.sidebar.copilotCli': 'Copilot CLI',
   'docs.sidebar.contributing': 'Đóng góp',
   'docs.sidebar.faq': 'FAQ',
   'docs.sidebar.chatgptPreview': 'Đăng nhập bằng ChatGPT (bản xem trước)',

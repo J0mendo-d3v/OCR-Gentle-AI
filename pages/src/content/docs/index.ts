@@ -35,7 +35,6 @@ const DOC_SLUG_ORDER: readonly DocSlug[] = [
   'agent-skill',
   'cicd',
   'delegate',
-  'copilot-cli',
   'contributing',
   'faq',
 ];

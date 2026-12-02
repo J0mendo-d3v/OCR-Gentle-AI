@@ -299,7 +299,6 @@ export const ru: TranslationKeys = {
   'docs.sidebar.agentSkill': 'Agent Skill',
   'docs.sidebar.delegate': 'Режим делегирования',
   'docs.sidebar.cicd': 'CI/CD',
-  'docs.sidebar.copilotCli': 'Copilot CLI',
   'docs.sidebar.contributing': 'Участие в разработке',
   'docs.sidebar.faq': 'FAQ',
   'docs.sidebar.chatgptPreview': 'Вход через ChatGPT (предварительная версия)',

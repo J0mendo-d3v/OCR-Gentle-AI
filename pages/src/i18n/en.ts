@@ -297,7 +297,6 @@ export const en = {
   'docs.sidebar.agentSkill': 'Agent Skill',
   'docs.sidebar.delegate': 'Delegation Mode',
   'docs.sidebar.cicd': 'CI/CD',
-  'docs.sidebar.copilotCli': 'Copilot CLI',
   'docs.sidebar.contributing': 'Contributing',
   'docs.sidebar.faq': 'FAQ',
   'docs.sidebar.chatgptPreview': 'Sign in with ChatGPT preview',
