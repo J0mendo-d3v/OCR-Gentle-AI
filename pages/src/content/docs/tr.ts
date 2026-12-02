@@ -19,7 +19,6 @@ import trAgentSkill from './tr/integrations/agent-skill.md';
 import trClaudeCode from './tr/integrations/claude-code.md';
 import trCicd from './tr/integrations/ci.md';
 import trDelegate from './tr/integrations/delegate.md';
-import trAcp from './tr/integrations/acp.md';
 import trCopilotCli from './tr/integrations/copilot-cli.md';
 import trContributing from './tr/contributing.md';
 import trFaq from './tr/faq.md';
@@ -41,7 +40,6 @@ const trDocs: CompleteLocalizedDocs = {
   'claude-code': trClaudeCode,
   'cicd': trCicd,
   'delegate': trDelegate,
-  'acp': trAcp,
   'copilot-cli': trCopilotCli,
   'contributing': trContributing,
   'faq': trFaq,

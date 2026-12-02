@@ -36,7 +36,6 @@ const DOC_SLUG_ORDER: readonly DocSlug[] = [
   'claude-code',
   'cicd',
   'delegate',
-  'acp',
   'copilot-cli',
   'contributing',
   'faq',

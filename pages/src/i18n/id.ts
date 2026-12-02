@@ -300,7 +300,6 @@ export const id: TranslationKeys = {
   'docs.sidebar.claudeCode': 'Perintah (Claude Code)',
   'docs.sidebar.delegate': 'Mode Delegasi',
   'docs.sidebar.cicd': 'CI/CD',
-  'docs.sidebar.acp': 'ACP',
   'docs.sidebar.copilotCli': 'Copilot CLI',
   'docs.sidebar.contributing': 'Kontribusi',
   'docs.sidebar.faq': 'FAQ',
