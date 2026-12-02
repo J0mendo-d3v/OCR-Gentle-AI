@@ -128,7 +128,6 @@ make build
 ### Структура проекта
 
 ```
-├── acp/                  # ACP-адаптер для CLI
 ├── bin/                  # NPM-обёртка
 ├── cmd/opencodereview/   # Точка входа CLI
 ├── docs/                 # Локализованные README и CONTRIBUTING
@@ -157,7 +156,6 @@ make build
 │   └── viewer/           # WebUI-просмотрщик сессий
 ├── npm/                  # Опциональные бинарные пакеты по платформам
 ├── pages/                # Лендинг
-├── plugins/              # Плагины для coding-агентов
 ├── scripts/              # Скрипты установки, публикации и проверок
 └── skills/               # Манифесты agent skill
 ```

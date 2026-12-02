@@ -126,7 +126,6 @@ make build
 ### 项目结构
 
 ```
-├── acp/                  # CLI 的 ACP 适配器
 ├── bin/                  # NPM 包装器
 ├── cmd/opencodereview/   # CLI 入口
 ├── docs/                 # 本地化的 README 与 CONTRIBUTING
@@ -155,7 +154,6 @@ make build
 │   └── viewer/           # WebUI 会话查看器
 ├── npm/                  # 各平台可选二进制包
 ├── pages/                # 落地页
-├── plugins/              # 编程 Agent 插件
 ├── scripts/              # 安装、发布与检查脚本
 └── skills/               # Agent skill 清单
 ```

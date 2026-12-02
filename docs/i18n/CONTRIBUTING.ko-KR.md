@@ -127,7 +127,6 @@ make build
 
 ```text
 .
-├── acp/                  # ACP adapter for the CLI
 ├── bin/                  # NPM wrapper
 ├── cmd/opencodereview/   # CLI entry point
 ├── docs/                 # Localized README and CONTRIBUTING
@@ -156,7 +155,6 @@ make build
 │   └── viewer/           # WebUI session viewer
 ├── npm/                  # Per-platform optional binary packages
 ├── pages/                # Landing page
-├── plugins/              # Coding agent plugins
 ├── scripts/              # Install, publish, and check scripts
 └── skills/               # Agent skill manifests
 ```

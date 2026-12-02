@@ -29,10 +29,6 @@
   <a href="#supported-platforms"><img alt="Windows" src="https://img.shields.io/badge/Windows-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="macOS" src="https://img.shields.io/badge/macOS-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="Linux" src="https://img.shields.io/badge/Linux-supported-blue.svg" /></a>
-  <a href="#supported-agents"><img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Codex" src="https://img.shields.io/badge/Codex-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Cursor" src="https://img.shields.io/badge/Cursor-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Kimi Code" src="https://img.shields.io/badge/Kimi_Code-supported-blueviolet.svg" /></a>
 </p>
 <p align="center">
   <a href="../../README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja-JP.md">日本語</a> | <a href="README.ko-KR.md">한국어</a> | <a href="README.ru-RU.md">Русский</a> | <a href="README.tr-TR.md">Türkçe</a> | <a href="README.fr-FR.md">Français</a> | Tiếng Việt
@@ -110,7 +106,7 @@ Thế mạnh của agent được tập trung vào nơi quan trọng nhất — 
 
 ### Agent Skills
 
-Sử dụng các skill trong Claude Code, Codex, Cursor, Google Antigravity, Kimi Code, hoặc một agent khác hỗ trợ Agent Skills và có thể chạy lệnh cục bộ. Cả hai chế độ đều yêu cầu **Git >= 2.41** và **CLI `ocr`**; chỉ chế độ native mới yêu cầu một nhà cung cấp mô hình OCR.
+Sử dụng các skill trong một agent hỗ trợ Agent Skills và có thể chạy lệnh cục bộ. Cả hai chế độ đều yêu cầu **Git >= 2.41** và **CLI `ocr`**; chỉ chế độ native mới yêu cầu một nhà cung cấp mô hình OCR.
 
 #### 1. Cài đặt Skills
 
@@ -120,7 +116,7 @@ Chạy trong dự án bạn muốn rà soát, sau đó chọn các skill bạn c
 npx skills add alibaba/open-code-review
 ```
 
-Các skill sẽ hướng dẫn agent của bạn cài đặt `ocr` nếu nó chưa có, tùy thuộc vào quyền của môi trường của bạn. Bạn cũng có thể cài đặt trước bằng `npm install -g @alibaba-group/open-code-review`. Muốn cài qua plugin hoặc cài thủ công? Xem [hướng dẫn thiết lập theo từng agent](../../plugins/open-code-review/README.md), hoặc sao chép các thư mục mong muốn từ [`skills/`](../../skills/) vào thư mục skill của agent của bạn.
+Các skill sẽ hướng dẫn agent của bạn cài đặt `ocr` nếu nó chưa có, tùy thuộc vào quyền của môi trường của bạn. Bạn cũng có thể cài đặt trước bằng `npm install -g @alibaba-group/open-code-review`. Để cài thủ công, hãy sao chép các thư mục mong muốn từ [`skills/`](../../skills/) vào thư mục skill của agent của bạn.
 
 #### 2. Chọn chế độ rà soát
 
@@ -153,8 +149,8 @@ Sau khi cài đặt, lệnh `ocr` có thể dùng trên toàn hệ thống.
 
 Bạn phải cấu hình một LLM trước khi rà soát mã, trừ khi bạn dùng [Chế độ ủy quyền](https://open-codereview.ai/docs/delegate).
 
-- **OCR gọi mô hình:** `ocr review`, lệnh `/open-code-review:review` và skill `open-code-review` dùng cấu hình nhà cung cấp riêng của OCR, không dùng thông tin đăng nhập gói Claude Code Team/Pro của bạn. Yêu cầu xác thực tùy thuộc vào nhà cung cấp; xem [Configuration](https://open-codereview.ai/docs/configuration).
-- **Agent chủ gọi mô hình:** lệnh `/open-code-review:delegate-review` và skill `open-code-review-delegate` dùng mô hình và xác thực đã cấu hình của agent chủ. Không cần cấu hình LLM hay thông tin xác thực riêng trong OCR. Xem [các bước cài đặt cho Claude Code](../../plugins/open-code-review/README.md#claude-code).
+- **OCR gọi mô hình:** `ocr review` và skill `open-code-review` dùng cấu hình nhà cung cấp riêng của OCR, không dùng thông tin đăng nhập gói của agent chủ. Yêu cầu xác thực tùy thuộc vào nhà cung cấp; xem [Configuration](https://open-codereview.ai/docs/configuration).
+- **Agent chủ gọi mô hình:** skill `open-code-review-delegate` dùng mô hình và xác thực đã cấu hình của agent chủ. Không cần cấu hình LLM hay thông tin xác thực riêng trong OCR.
 
 ```bash
 ocr config provider          # Select a built-in provider or add a custom one
@@ -212,14 +208,7 @@ Tài liệu đầy đủ có tại **[open-codereview.ai/docs](https://open-code
 - [Review Rules](https://open-codereview.ai/docs/review-rules) — tùy chỉnh quy tắc rà soát với lọc theo đường dẫn và nhắm đích
 - [Configuration](https://open-codereview.ai/docs/configuration) — khóa cấu hình và biến môi trường
 - [MCP Server](https://open-codereview.ai/docs/mcp) — mở rộng agent rà soát bằng các công cụ bên ngoài
-- Tích hợp Coding Agent — chọn nền tảng bạn sử dụng
-  - [Claude Code](../../plugins/open-code-review/README.md#claude-code) — cài plugin với các lệnh gạch chéo rà soát
-  - [Codex](../../plugins/open-code-review/README.md#codex) — cài plugin với các skill rà soát có thể gọi
-  - [Cursor](../../plugins/open-code-review/README.md#cursor) — cài plugin với các skill rà soát di động
-  - [Google Antigravity](../../plugins/open-code-review/README.md#google-antigravity) — cài plugin hỗ trợ rà soát mã ở chế độ native và chế độ ủy quyền
-  - [Kimi Code](../../plugins/open-code-review/README.md#kimi-code) — cài plugin với các lệnh gạch chéo và skill rà soát
-  - [OpenCode](../../plugins/open-code-review/opencode/README.md) — cài công cụ rà soát native và các lệnh gạch chéo
-  - [QCA Forward](../../plugins/open-code-review/qca/README.md) — chạy chế độ ủy quyền với mô hình chủ QCA và mẫu sẵn sàng để xuất bản
+- Tích hợp Coding Agent
   - [Skill-compatible agents](https://open-codereview.ai/docs/agent-skill) — cài agent skill di động
 - Chế độ thực thi rà soát — sau khi tích hợp, chọn LLM nào thực hiện rà soát
   - [Default (OCR-managed)](https://open-codereview.ai/docs/configuration) — OCR chạy rà soát bằng LLM đã cấu hình của nó
