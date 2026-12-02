@@ -134,6 +134,9 @@ func validateReviewOptions(opts *reviewOptions) error {
 	if opts.preview && opts.resume != "" {
 		return fmt.Errorf("--preview and --resume cannot be used together")
 	}
+	if opts.preview && opts.receiptPath != "" {
+		return fmt.Errorf("--receipt cannot be used with --preview")
+	}
 	if err := validateAudience(opts.audience); err != nil {
 		return err
 	}
@@ -227,6 +230,7 @@ func registerReviewFlags(cmd *cobra.Command, opts *reviewOptions) {
 	cmd.Flags().BoolVar(&opts.noFilter, "no-filter", false, "keep all review comments without LLM post-filtering")
 	cmd.Flags().IntVar(&opts.analysisMaxTokensBudget, "analysis-max-tokens-budget", 0, "cap total input and output tokens for Analysis only (0 = unlimited)")
 	cmd.Flags().BoolVar(&opts.analysis, "analysis", false, "include Behavior, Impact, and maintainer decisions (commit or range only; text/json); incomplete Analysis warns without changing the Review exit status")
+	cmd.Flags().StringVar(&opts.receiptPath, "receipt", "", "write an ocr.review-receipt/v1 attestation for a range or commit review to <path>; workspace reviews are not replayable")
 	addPreviewFlag(cmd, &opts.preview)
 }
 

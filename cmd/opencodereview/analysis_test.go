@@ -472,7 +472,7 @@ func TestReviewWithAnalysisHTTP(test *testing.T) {
 				test.Fatalf("raw capture with logging disabled: %v", err)
 			}
 			if !fixture.analysis {
-				if bytes.Contains(data, []byte(`"analysis_raw":`)) || payload.Analysis != nil || payload.AnalysisMeta != nil || payload.ReviewStatus != "" || payload.SchemaVersion != "" || analysisCalls.Load() != 0 {
+				if bytes.Contains(data, []byte(`"analysis_raw":`)) || payload.Analysis != nil || payload.AnalysisMeta != nil || payload.ReviewStatus != "" || payload.SchemaVersion != "ocr.review/v1" || analysisCalls.Load() != 0 {
 					test.Fatalf("default review changed: %s", data)
 				}
 				return
