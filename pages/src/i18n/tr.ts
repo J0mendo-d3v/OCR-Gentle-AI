@@ -278,7 +278,6 @@ export const tr: TranslationKeys = {
   "docs.sidebar.claudeCode": "Komut (Claude Code)",
   "docs.sidebar.delegate": "Görev devri modu",
   "docs.sidebar.cicd": "CI/CD",
-  "docs.sidebar.acp": "ACP",
   "docs.sidebar.copilotCli": "Copilot CLI",
   "docs.sidebar.contributing": "Katkıda bulunma",
   "docs.sidebar.faq": "Sık sorulan sorular",

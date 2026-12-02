@@ -300,7 +300,6 @@ export const vi: TranslationKeys = {
   'docs.sidebar.claudeCode': 'Command (Claude Code)',
   'docs.sidebar.delegate': 'Chế độ ủy quyền',
   'docs.sidebar.cicd': 'CI/CD',
-  'docs.sidebar.acp': 'ACP',
   'docs.sidebar.copilotCli': 'Copilot CLI',
   'docs.sidebar.contributing': 'Đóng góp',
   'docs.sidebar.faq': 'FAQ',

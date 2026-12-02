@@ -302,7 +302,6 @@ export const ja: TranslationKeys = {
   'docs.sidebar.claudeCode': 'Command（Claude Code）',
   'docs.sidebar.delegate': 'デリゲーションモード',
   'docs.sidebar.cicd': 'CI/CD',
-  'docs.sidebar.acp': 'ACP',
   'docs.sidebar.copilotCli': 'Copilot CLI',
   'docs.sidebar.contributing': 'コントリビュート',
   'docs.sidebar.faq': 'FAQ',

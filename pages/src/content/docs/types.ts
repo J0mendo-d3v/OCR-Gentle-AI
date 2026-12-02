@@ -19,7 +19,6 @@ export type DocSlug =
   | 'claude-code'
   | 'cicd'
   | 'delegate'
-  | 'acp'
   | 'copilot-cli'
   | 'contributing'
   | 'faq'
