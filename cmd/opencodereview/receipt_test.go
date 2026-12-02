@@ -8,6 +8,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -132,7 +133,7 @@ func TestReviewReceiptForFrozenCandidates(t *testing.T) {
 			if err != nil {
 				t.Fatalf("stat gate key: %v", err)
 			}
-			if got := info.Mode().Perm(); got != 0o600 {
+			if got := info.Mode().Perm(); got != wantPrivateFileMode() {
 				t.Errorf("gate key mode = %o, want 600", got)
 			}
 		})
@@ -208,6 +209,51 @@ func TestReviewWithoutReceiptFlagStaysInert(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(ocrHome, session.GateKeyFile)); !errors.Is(err, os.ErrNotExist) {
 		t.Errorf("review without --receipt created the gate key (stat err = %v)", err)
+	}
+}
+
+// wantPrivateFileMode is the permission Go reports for a file written with
+// 0600 on this platform. Windows has no POSIX bits and reports every writable
+// file as 0666, so the Unix-only expectation is asserted on Unix only.
+func wantPrivateFileMode() os.FileMode {
+	if runtime.GOOS == "windows" {
+		return 0o666
+	}
+	return 0o600
+}
+
+// TestReviewReceiptWriteFailurePublishesNoReview covers S6: the attestation is
+// written and read back before any output, so an unwritable receipt path fails
+// the run instead of leaving stdout with a review that has no attestation.
+func TestReviewReceiptWriteFailurePublishesNoReview(t *testing.T) {
+	startFakeLLM(t, newFakeLLM())
+	repo := retryTestRepo(t)
+	t.Setenv("OCR_HOME", t.TempDir())
+	// A directory is a destination every platform refuses to rename a file onto.
+	unwritable := t.TempDir()
+
+	var runErr error
+	out := captureStdout(t, func() {
+		runErr = runReview([]string{
+			"--repo", repo,
+			"--from", "HEAD~1",
+			"--to", "HEAD",
+			"--format", "json",
+			"--audience", "agent",
+			"--receipt", unwritable,
+		})
+	})
+	if runErr == nil {
+		t.Fatal("review succeeded although the receipt could not be written")
+	}
+	if !strings.Contains(runErr.Error(), unwritable) {
+		t.Errorf("error = %v, want it to name the receipt path %s", runErr, unwritable)
+	}
+	if strings.TrimSpace(out) != "" {
+		t.Errorf("stdout published a review that has no attestation: %s", out)
+	}
+	if entries, err := os.ReadDir(unwritable); err == nil && len(entries) != 0 {
+		t.Errorf("failed receipt write left %d entries in %s", len(entries), unwritable)
 	}
 }
 

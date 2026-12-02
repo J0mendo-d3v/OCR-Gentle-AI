@@ -17,6 +17,16 @@ import (
 	"github.com/alibaba/open-code-review/internal/model"
 )
 
+// wantPrivateFileMode is the permission Go reports for a file written with
+// 0600 on this platform. Windows has no POSIX bits and reports every writable
+// file as 0666, so the Unix-only expectation is asserted on Unix only.
+func wantPrivateFileMode() os.FileMode {
+	if runtime.GOOS == "windows" {
+		return 0o666
+	}
+	return 0o600
+}
+
 func receiptTestManifest(mode string) RunManifest {
 	return RunManifest{
 		SchemaVersion: ManifestSchemaVersion,
@@ -196,7 +206,7 @@ func TestLoadOrCreateGateKey(t *testing.T) {
 	if err != nil {
 		t.Fatalf("stat gate key: %v", err)
 	}
-	if got := info.Mode().Perm(); got != 0o600 {
+	if got := info.Mode().Perm(); got != wantPrivateFileMode() {
 		t.Errorf("gate key mode = %o, want 600", got)
 	}
 
@@ -482,7 +492,7 @@ func TestLoadOrCreateGateKeyTightensWidePermissions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := info.Mode().Perm(); got != 0o600 {
+	if got := info.Mode().Perm(); got != wantPrivateFileMode() {
 		t.Errorf("pre-existing key mode = %o, want tightened to 600", got)
 	}
 }
@@ -567,7 +577,7 @@ func TestWriteReceiptFileTightensExistingModeAndLeavesNoTempFiles(t *testing.T) 
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := info.Mode().Perm(); got != 0o600 {
+	if got := info.Mode().Perm(); got != wantPrivateFileMode() {
 		t.Errorf("receipt mode = %o, want 600", got)
 	}
 	loaded, err := LoadReceiptFile(path)
