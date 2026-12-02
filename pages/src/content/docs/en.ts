@@ -21,7 +21,6 @@ import enAgentSkill from './en/integrations/agent-skill.md';
 import enClaudeCode from './en/integrations/claude-code.md';
 import enCicd from './en/integrations/ci.md';
 import enDelegate from './en/integrations/delegate.md';
-import enAcp from './en/integrations/acp.md';
 import enCopilotCli from './en/integrations/copilot-cli.md';
 import enContributing from './en/contributing.md';
 import enFaq from './en/faq.md';
@@ -43,7 +42,6 @@ const enDocs: CompleteLocalizedDocs = {
   'claude-code': enClaudeCode,
   'cicd': enCicd,
   'delegate': enDelegate,
-  'acp': enAcp,
   'copilot-cli': enCopilotCli,
   'contributing': enContributing,
   'faq': enFaq,

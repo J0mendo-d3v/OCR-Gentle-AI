@@ -21,7 +21,6 @@ import jaAgentSkill from './ja/integrations/agent-skill.md';
 import jaClaudeCode from './ja/integrations/claude-code.md';
 import jaCicd from './ja/integrations/ci.md';
 import jaDelegate from './ja/integrations/delegate.md';
-import jaAcp from './ja/integrations/acp.md';
 import jaCopilotCli from './ja/integrations/copilot-cli.md';
 import jaContributing from './ja/contributing.md';
 import jaFaq from './ja/faq.md';
@@ -43,7 +42,6 @@ const jaDocs: CompleteLocalizedDocs = {
   'claude-code': jaClaudeCode,
   'cicd': jaCicd,
   'delegate': jaDelegate,
-  'acp': jaAcp,
   'copilot-cli': jaCopilotCli,
   'contributing': jaContributing,
   'faq': jaFaq,

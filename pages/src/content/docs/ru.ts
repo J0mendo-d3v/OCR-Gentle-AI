@@ -25,7 +25,6 @@ import ruAgentSkill from './ru/integrations/agent-skill.md';
 import ruClaudeCode from './ru/integrations/claude-code.md';
 import ruCicd from './ru/integrations/ci.md';
 import ruDelegate from './ru/integrations/delegate.md';
-import ruAcp from './ru/integrations/acp.md';
 import ruCopilotCli from './ru/integrations/copilot-cli.md';
 import ruContributing from './ru/contributing.md';
 import ruFaq from './ru/faq.md';
@@ -47,7 +46,6 @@ const ruDocs: LocalizedDocs = {
   'claude-code': ruClaudeCode,
   'cicd': ruCicd,
   'delegate': ruDelegate,
-  'acp': ruAcp,
   'copilot-cli': ruCopilotCli,
   'contributing': ruContributing,
   'faq': ruFaq,
