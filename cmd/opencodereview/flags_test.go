@@ -250,6 +250,7 @@ func TestCommandNeedsGit(t *testing.T) {
 		{name: "scan", cmd: &cobra.Command{Use: "scan"}, want: true},
 		{name: "delegate", cmd: &cobra.Command{Use: "delegate"}, want: true},
 		{name: "gate", cmd: &cobra.Command{Use: "gate"}, want: true},
+		{name: "hook", cmd: &cobra.Command{Use: "hook"}, want: true},
 		{name: "version", cmd: &cobra.Command{Use: "version"}, want: false},
 		{name: "completion", cmd: &cobra.Command{Use: "completion"}, want: false},
 		{name: "help", cmd: &cobra.Command{Use: "help"}, want: false},

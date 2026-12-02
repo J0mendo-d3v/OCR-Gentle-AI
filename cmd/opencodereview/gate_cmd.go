@@ -98,8 +98,9 @@ type gateDecision struct {
 	reason string
 }
 
-// gateExitError carries a gate exit code out of cobra without giving every other
-// command a new process contract.
+// gateExitError carries a frozen exit code out of cobra without giving every
+// other command a new process contract. It started with the gate codes and also
+// carries the hook family's usage and environment codes.
 type gateExitError struct {
 	code   int
 	reason string
