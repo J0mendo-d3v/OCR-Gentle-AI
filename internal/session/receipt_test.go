@@ -7,10 +7,12 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -660,6 +662,122 @@ func TestLoadOrCreateGateKeyLeavesNoTempFiles(t *testing.T) {
 	}
 }
 
+func TestLoadOrCreateGateKeyConcurrentCreatorsShareOneKey(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("OCR_HOME", home)
+	path := filepath.Join(home, GateKeyFile)
+
+	const creators = 16
+	keys := make([][]byte, creators)
+	errs := make([]error, creators)
+	start := make(chan struct{})
+	var wg sync.WaitGroup
+	for i := range creators {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			keys[i], errs[i] = LoadOrCreateGateKey()
+		}()
+	}
+	close(start)
+	wg.Wait()
+
+	for i, err := range errs {
+		if err != nil {
+			t.Fatalf("creator %d: LoadOrCreateGateKey: %v", i, err)
+		}
+	}
+	stored, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("read gate key: %v", err)
+	}
+	if len(stored) != gateKeySize {
+		t.Fatalf("gate key on disk = %d bytes, want %d", len(stored), gateKeySize)
+	}
+	for i, key := range keys {
+		if !bytes.Equal(key, keys[0]) {
+			t.Fatalf("creator %d returned a key that is not creator 0's key", i)
+		}
+		if !bytes.Equal(key, stored) {
+			t.Fatalf("creator %d returned a key that is not the %d bytes on disk", i, gateKeySize)
+		}
+	}
+	assertNoGateKeyTempFiles(t, home)
+}
+
+// refuseHardLinks makes the key install fail its hard-link step with cause, as
+// a filesystem without hard-link support does.
+func refuseHardLinks(t *testing.T, cause error) {
+	t.Helper()
+	original := gateKeyLink
+	gateKeyLink = func(oldname, newpath string) error {
+		return &os.LinkError{Op: "link", Old: oldname, New: newpath, Err: cause}
+	}
+	t.Cleanup(func() { gateKeyLink = original })
+}
+
+func assertNoGateKeyTempFiles(t *testing.T, home string) {
+	t.Helper()
+	leftovers, err := filepath.Glob(filepath.Join(home, ".gate.key.tmp-*"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(leftovers) != 0 {
+		t.Errorf("temporary gate key files left behind: %v", leftovers)
+	}
+}
+
+func TestWriteGateKeyFallsBackToRenameWhenHardLinksAreRefused(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("OCR_HOME", home)
+	refuseHardLinks(t, errors.ErrUnsupported)
+
+	key, err := LoadOrCreateGateKey()
+	if err != nil {
+		t.Fatalf("LoadOrCreateGateKey: %v", err)
+	}
+	stored, err := os.ReadFile(filepath.Join(home, GateKeyFile))
+	if err != nil {
+		t.Fatalf("read gate key: %v", err)
+	}
+	if !bytes.Equal(key, stored) {
+		t.Error("returned key is not the key the rename fallback installed")
+	}
+	assertNoGateKeyTempFiles(t, home)
+}
+
+func TestWriteGateKeyReportsHardLinkFailureThatIsNotARefusal(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("OCR_HOME", home)
+	refuseHardLinks(t, fs.ErrPermission)
+
+	if _, err := LoadOrCreateGateKey(); err == nil {
+		t.Fatal("LoadOrCreateGateKey succeeded after an unrecoverable link failure")
+	}
+	if _, err := os.Lstat(filepath.Join(home, GateKeyFile)); !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("failed install left a gate key behind: %v", err)
+	}
+	assertNoGateKeyTempFiles(t, home)
+}
+
+func TestWriteGateKeyReportsRenameFallbackFailure(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("OCR_HOME", home)
+	original := gateKeyLink
+	gateKeyLink = func(oldname, newpath string) error {
+		if err := os.RemoveAll(filepath.Dir(newpath)); err != nil {
+			t.Fatalf("remove OCR home: %v", err)
+		}
+		return &os.LinkError{Op: "link", Old: oldname, New: newpath, Err: errors.ErrUnsupported}
+	}
+	t.Cleanup(func() { gateKeyLink = original })
+
+	if _, err := LoadOrCreateGateKey(); err == nil {
+		t.Fatal("LoadOrCreateGateKey succeeded although the fallback rename failed")
+	}
+}
+
 func TestWriteReceiptFileRefusesGateKeyPath(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("OCR_HOME", home)
@@ -757,8 +875,15 @@ func TestWriteGateKeyAtomicallyReportsErrors(t *testing.T) {
 	if err := os.Mkdir(target, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := writeGateKeyAtomically(dir, target, key); err == nil {
-		t.Fatal("writeGateKeyAtomically replaced a directory")
+	if err := writeGateKeyAtomically(dir, target, key); err != nil {
+		t.Fatalf("writeGateKeyAtomically over an occupied path: %v", err)
+	}
+	info, err := os.Stat(target)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !info.IsDir() {
+		t.Error("writeGateKeyAtomically replaced an occupied path")
 	}
 }
 

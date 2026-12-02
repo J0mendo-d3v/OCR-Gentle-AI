@@ -6,6 +6,7 @@
 package session
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"syscall"
@@ -20,6 +21,15 @@ const gateKeyNoFollow = unix.O_NOFOLLOW
 
 func openGateKeyReadOnly(path string) (*os.File, error) {
 	return os.OpenFile(path, os.O_RDONLY|gateKeyNoFollow, 0)
+}
+
+// gateKeyLinkRefused reports whether the destination filesystem refused the
+// hard link that installs the gate key. errors.ErrUnsupported is the portable
+// answer for ENOTSUP and EOPNOTSUPP; EPERM is added because Linux reports a
+// filesystem without hard-link support with it, which reads portably as a
+// permission error.
+func gateKeyLinkRefused(err error) bool {
+	return errors.Is(err, errors.ErrUnsupported) || errors.Is(err, syscall.EPERM)
 }
 
 func gateKeyOwnedByCurrentUser(path string, info os.FileInfo) error {

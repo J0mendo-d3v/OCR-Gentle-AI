@@ -305,8 +305,16 @@ func LoadOrCreateGateKey() ([]byte, error) {
 	return stored, nil
 }
 
-// writeGateKeyAtomically installs a fully written key with one rename, so a
-// concurrent reader sees either no key or a complete one.
+// gateKeyLink is os.Link, replaced in tests to reach the fallback for a
+// filesystem that refuses hard links, which cannot be mounted here.
+var gateKeyLink = os.Link
+
+// writeGateKeyAtomically installs a fully written key with one hard link, so a
+// concurrent reader sees either no key or a complete one, and a concurrent
+// creator cannot replace a key another process has already returned: the link
+// refuses to clobber, so exactly one creator wins and every other one reads the
+// winner. A filesystem that refuses hard links falls back to the rename below,
+// which keeps the last-writer-wins window this install removes elsewhere.
 func writeGateKeyAtomically(dir, path string, key []byte) error {
 	temp, err := createGateKeyTemp(dir)
 	if err != nil {
@@ -325,6 +333,18 @@ func writeGateKeyAtomically(dir, path string, key []byte) error {
 	if err := temp.Close(); err != nil {
 		return fmt.Errorf("receipt: close gate key: %w", err)
 	}
+	err = gateKeyLink(tempName, path)
+	if err == nil {
+		return nil
+	}
+	if errors.Is(err, fs.ErrExist) {
+		// Another process installed its key first. Removing the temporary file
+		// leaves that key in place, and the caller's post-install read returns it.
+		return nil
+	}
+	if !gateKeyLinkRefused(err) {
+		return fmt.Errorf("receipt: install gate key: %w", err)
+	}
 	if err := os.Rename(tempName, path); err != nil {
 		return fmt.Errorf("receipt: install gate key: %w", err)
 	}
@@ -332,8 +352,8 @@ func writeGateKeyAtomically(dir, path string, key []byte) error {
 }
 
 // createGateKeyTemp creates the key in a fresh temporary file. O_EXCL refuses
-// an existing path and gateKeyNoFollow refuses a symlink; the later rename
-// installs the completed file without following a link at the final name.
+// an existing path and gateKeyNoFollow refuses a symlink; the later link
+// installs the completed file at a name that must not already exist.
 func createGateKeyTemp(dir string) (*os.File, error) {
 	for range 100 {
 		var suffix [8]byte
