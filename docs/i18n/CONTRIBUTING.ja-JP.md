@@ -127,7 +127,6 @@ make build
 ### プロジェクト構成
 
 ```
-├── acp/                  # CLI 向け ACP アダプター
 ├── bin/                  # NPMラッパー
 ├── cmd/opencodereview/   # CLIエントリーポイント
 ├── docs/                 # ローカライズ版 README と CONTRIBUTING
@@ -156,7 +155,6 @@ make build
 │   └── viewer/           # WebUIセッションビューアー
 ├── npm/                  # プラットフォーム別の optional バイナリパッケージ
 ├── pages/                # ランディングページ
-├── plugins/              # コーディングエージェント向けプラグイン
 ├── scripts/              # インストール、公開、チェック用スクリプト
 └── skills/               # エージェントスキルのマニフェスト
 ```
