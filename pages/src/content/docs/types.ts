@@ -18,7 +18,6 @@ export type DocSlug =
   | 'agent-skill'
   | 'cicd'
   | 'delegate'
-  | 'copilot-cli'
   | 'contributing'
   | 'faq'
   | 'chatgpt-preview';

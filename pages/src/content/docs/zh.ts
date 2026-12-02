@@ -20,7 +20,6 @@ import zhTelemetry from './zh/telemetry.md';
 import zhAgentSkill from './zh/integrations/agent-skill.md';
 import zhCicd from './zh/integrations/ci.md';
 import zhDelegate from './zh/integrations/delegate.md';
-import zhCopilotCli from './zh/integrations/copilot-cli.md';
 import zhContributing from './zh/contributing.md';
 import zhFaq from './zh/faq.md';
 
@@ -40,7 +39,6 @@ const zhDocs: CompleteLocalizedDocs = {
   'agent-skill': zhAgentSkill,
   'cicd': zhCicd,
   'delegate': zhDelegate,
-  'copilot-cli': zhCopilotCli,
   'contributing': zhContributing,
   'faq': zhFaq,
 };

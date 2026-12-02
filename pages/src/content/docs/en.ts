@@ -20,7 +20,6 @@ import enTelemetry from './en/telemetry.md';
 import enAgentSkill from './en/integrations/agent-skill.md';
 import enCicd from './en/integrations/ci.md';
 import enDelegate from './en/integrations/delegate.md';
-import enCopilotCli from './en/integrations/copilot-cli.md';
 import enContributing from './en/contributing.md';
 import enFaq from './en/faq.md';
 
@@ -40,7 +39,6 @@ const enDocs: CompleteLocalizedDocs = {
   'agent-skill': enAgentSkill,
   'cicd': enCicd,
   'delegate': enDelegate,
-  'copilot-cli': enCopilotCli,
   'contributing': enContributing,
   'faq': enFaq,
 };
