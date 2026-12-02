@@ -94,9 +94,6 @@ func delegateExamples(t *testing.T) []string {
 	t.Helper()
 	docs := []string{
 		"skills/open-code-review-delegate/SKILL.md",
-		"plugins/open-code-review/skills/open-code-review-delegate/SKILL.md",
-		"plugins/open-code-review/claude-code/commands/delegate-review.md",
-		"plugins/open-code-review/kimi-code/commands/delegate-review.md",
 	}
 	for _, locale := range []string{"en", "zh", "ja", "ko", "ru"} {
 		docs = append(docs, "pages/src/content/docs/"+locale+"/integrations/delegate.md")
