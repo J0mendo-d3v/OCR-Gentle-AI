@@ -297,7 +297,6 @@ export const vi: TranslationKeys = {
   'docs.sidebar.telemetry': 'Telemetry',
   'docs.sidebar.integrations': 'Tích hợp',
   'docs.sidebar.agentSkill': 'Agent Skill',
-  'docs.sidebar.claudeCode': 'Command (Claude Code)',
   'docs.sidebar.delegate': 'Chế độ ủy quyền',
   'docs.sidebar.cicd': 'CI/CD',
   'docs.sidebar.copilotCli': 'Copilot CLI',

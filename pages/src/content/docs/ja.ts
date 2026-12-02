@@ -18,7 +18,6 @@ import jaMcp from './ja/mcp.md';
 import jaViewer from './ja/viewer.md';
 import jaTelemetry from './ja/telemetry.md';
 import jaAgentSkill from './ja/integrations/agent-skill.md';
-import jaClaudeCode from './ja/integrations/claude-code.md';
 import jaCicd from './ja/integrations/ci.md';
 import jaDelegate from './ja/integrations/delegate.md';
 import jaCopilotCli from './ja/integrations/copilot-cli.md';
@@ -39,7 +38,6 @@ const jaDocs: CompleteLocalizedDocs = {
   'viewer': jaViewer,
   'telemetry': jaTelemetry,
   'agent-skill': jaAgentSkill,
-  'claude-code': jaClaudeCode,
   'cicd': jaCicd,
   'delegate': jaDelegate,
   'copilot-cli': jaCopilotCli,

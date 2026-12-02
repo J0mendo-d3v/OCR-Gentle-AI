@@ -22,7 +22,6 @@ import ruMcp from './ru/mcp.md';
 import ruViewer from './ru/viewer.md';
 import ruTelemetry from './ru/telemetry.md';
 import ruAgentSkill from './ru/integrations/agent-skill.md';
-import ruClaudeCode from './ru/integrations/claude-code.md';
 import ruCicd from './ru/integrations/ci.md';
 import ruDelegate from './ru/integrations/delegate.md';
 import ruCopilotCli from './ru/integrations/copilot-cli.md';
@@ -43,7 +42,6 @@ const ruDocs: LocalizedDocs = {
   'viewer': ruViewer,
   'telemetry': ruTelemetry,
   'agent-skill': ruAgentSkill,
-  'claude-code': ruClaudeCode,
   'cicd': ruCicd,
   'delegate': ruDelegate,
   'copilot-cli': ruCopilotCli,
