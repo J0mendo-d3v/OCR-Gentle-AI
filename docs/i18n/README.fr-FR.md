@@ -29,10 +29,6 @@
   <a href="#supported-platforms"><img alt="Windows" src="https://img.shields.io/badge/Windows-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="macOS" src="https://img.shields.io/badge/macOS-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="Linux" src="https://img.shields.io/badge/Linux-supported-blue.svg" /></a>
-  <a href="#supported-agents"><img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Codex" src="https://img.shields.io/badge/Codex-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Cursor" src="https://img.shields.io/badge/Cursor-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Kimi Code" src="https://img.shields.io/badge/Kimi_Code-supported-blueviolet.svg" /></a>
 </p>
 <p align="center">
   <a href="../../README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja-JP.md">日本語</a> | <a href="README.ko-KR.md">한국어</a> | <a href="README.ru-RU.md">Русский</a> | <a href="README.tr-TR.md">Türkçe</a> | <strong>Français</strong> | <a href="README.vi-VN.md">Tiếng Việt</a>
@@ -113,7 +109,7 @@ Les points forts de l'agent sont concentrés là où ils sont les plus important
 
 ### Compétences des agents
 
-Utilisez les compétences de Claude Code, Codex, Cursor, Google Antigravity, Kimi Code ou de tout autre agent prenant en charge les compétences d'agent et capable d'exécuter des commandes locales. Les deux modes nécessitent **Git >= 2.41** et la **`ocr` CLI** ; seul le mode natif nécessite un fournisseur de modèles pour OCR.
+Utilisez les compétences de tout agent prenant en charge les compétences d'agent et capable d'exécuter des commandes locales. Les deux modes nécessitent **Git >= 2.41** et la **`ocr` CLI** ; seul le mode natif nécessite un fournisseur de modèles pour OCR.
 
 #### 1. Installez les compétences
 
@@ -123,7 +119,7 @@ Exécutez la commande depuis le répertoire du projet que vous souhaitez examine
 npx skills add alibaba/open-code-review
 ```
 
-La compétence guide votre agent pour installer `ocr` s'il n'est pas présent, sous réserve des autorisations de votre environnement. Vous pouvez également l'installer à l'avance à l'aide de `npm install -g @alibaba-group/open-code-review`. Vous préférez un plugin ou une installation manuelle ? Consultez le [Guide de configuration spécifique à l'agent](../../plugins/open-code-review/README.md), ou copiez les dossiers souhaités depuis [`skills/`](../../skills/) vers le répertoire des compétences de votre agent.
+La compétence guide votre agent pour installer `ocr` s'il n'est pas présent, sous réserve des autorisations de votre environnement. Vous pouvez également l'installer à l'avance à l'aide de `npm install -g @alibaba-group/open-code-review`. Pour une installation manuelle, copiez les dossiers souhaités depuis [`skills/`](../../skills/) vers le répertoire des compétences de votre agent.
 
 #### 2. Choisissez un mode de révision
 
@@ -156,8 +152,8 @@ Pour les autres méthodes d'installation (script d'installation, fichier binaire
 
 Vous devez configurer un LLM avant de réviser le code, sauf si vous utilisez [Mode délégation](https://open-codereview.ai/docs/delegate).
 
-- **OCR appelle le modèle :** `ocr review`, la commande `/open-code-review:review` et la compétence `open-code-review` utilisent la configuration propre au fournisseur d'OCR, et non vos identifiants d'abonnement à Claude Code Team/Pro. Les exigences en matière d'authentification dépendent du fournisseur ; voir [Configuration](https://open-codereview.ai/docs/configuration).
-- **L'agent hôte fait appel au modèle :** la commande `/open-code-review:delegate-review` et la compétence `open-code-review-delegate` utilisent le modèle et les paramètres d'authentification configurés pour l'agent hôte. Aucune configuration LLM ni aucun identifiant distinct ne sont nécessaires dans OCR. Consultez le [Étapes d'installation de Claude Code](../../plugins/open-code-review/README.md#claude-code).
+- **OCR appelle le modèle :** `ocr review` et la compétence `open-code-review` utilisent la configuration propre au fournisseur d'OCR, et non les identifiants d'abonnement de votre agent hôte. Les exigences en matière d'authentification dépendent du fournisseur ; voir [Configuration](https://open-codereview.ai/docs/configuration).
+- **L'agent hôte fait appel au modèle :** la compétence `open-code-review-delegate` utilise le modèle et les paramètres d'authentification configurés pour l'agent hôte. Aucune configuration LLM ni aucun identifiant distinct ne sont nécessaires dans OCR.
 
 ```bash
 ocr config provider          # Select a built-in provider or add a custom one
@@ -215,14 +211,7 @@ La documentation complète est disponible à l'adresse **[open-codereview.ai/doc
 - [Règles relatives aux avis](https://open-codereview.ai/docs/review-rules) — personnaliser les règles de vérification grâce au filtrage par chemin d'accès et au ciblage
 - [Configuration](https://open-codereview.ai/docs/configuration) — clés de configuration et variables d'environnement
 - [Serveur MCP](https://open-codereview.ai/docs/mcp) — étendre les fonctionnalités de l'agent de révision à l'aide d'outils externes
-- Intégrations d'agents de codage — choisissez la plateforme que vous utilisez
-  - [Claude Code](../../plugins/open-code-review/README.md#claude-code) — installer un plugin proposant des commandes « / » pour la révision
-  - [Codex](../../plugins/open-code-review/README.md#codex) — installer un plugin proposant des fonctionnalités d'évaluation accessibles par appel
-  - [Cursor](../../plugins/open-code-review/README.md#cursor) — installer un plugin doté de fonctionnalités de révision portables
-  - [Google Antigravity](../../plugins/open-code-review/README.md#google-antigravity) — installer un plugin de révision de code avec un mode natif et un mode de délégation
-  - [Kimi Code](../../plugins/open-code-review/README.md#kimi-code) — installer un plugin proposant des commandes de révision « slash » et des compétences
-  - [OpenCode](../../plugins/open-code-review/opencode/README.md) — installer des outils de révision natifs et des commandes « slash »
-  - [QCA Forward](../../plugins/open-code-review/qca/README.md) — exécuter le mode de délégation avec le modèle hôte QCA et un modèle prêt à être publié
+- Intégrations d'agents de codage
   - [Agents compatibles avec les compétences](https://open-codereview.ai/docs/agent-skill) — installer la compétence « agent portable »
 - Modes d'exécution de la révision — une fois l'intégration effectuée, choisissez quel LLM effectuera la révision
   - [Par défaut (géré par OCR)](https://open-codereview.ai/docs/configuration) — L'OCR effectue l'analyse à l'aide de son modèle de langage de grande envergure (LLM) configuré

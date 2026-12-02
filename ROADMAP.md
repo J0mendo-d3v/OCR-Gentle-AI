@@ -23,18 +23,12 @@ or [Issues](https://github.com/alibaba/open-code-review/issues).
   review using its own model. No separate OCR provider credentials are needed.
 - **Editor, agent and CI integrations.** The [VS Code extension](extensions/vscode/README.md)
   and [IntelliJ IDEA plugin](extensions/idea/README.md) show findings inline.
-  The IDEA plugin can be built and installed from disk. [Agent plugins and skills](plugins/open-code-review/README.md)
+  The IDEA plugin can be built and installed from disk. [Agent skills](pages/src/content/docs/en/integrations/agent-skill.md)
   and [CI examples](pages/src/content/docs/en/integrations/ci.md) cover workflows outside the editor.
 - **External tools via MCP.** `ocr review` acts as an [MCP client](pages/src/content/docs/en/mcp.md):
   it calls tools on configured servers. It does not expose OCR as an MCP server.
 - **Review sessions.** Resume an interrupted review or scan, compare findings
   between review sessions, or replay a run in the [session viewer](pages/src/content/docs/en/viewer.md).
-
-## Experimental: ACP Adapter
-
-The [ACP v1 stdio adapter](acp/README.md) lets an ACP client run `/review` or
-`/scan`, follow progress, and cancel a run. It is available as a local source
-build only, not as part of the CLI release.
 
 ## Next Priorities
 
@@ -56,7 +50,7 @@ If the intended rule is unclear, the reviewer should ask rather than invent one.
 ## Under Discussion
 
 - **OCR as an MCP server.** Should MCP clients be able to start a review
-  directly, or do the CLI, skills and ACP adapter cover that need? Share use
+  directly, or do the CLI and skills cover that need? Share use
   cases in [discussion #2047](https://github.com/alibaba/open-code-review/discussions/2047).
 - **Configurable redaction rules.** The [privacy FAQ](pages/src/content/docs/en/faq.md#can-i-redact-secrets-before-theyre-sent-to-the-llm)
   tracks the idea of masking sensitive content before it reaches the model.
