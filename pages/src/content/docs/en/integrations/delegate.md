@@ -40,14 +40,6 @@ needed — delegation mode never calls an LLM on the OCR side.
 
 ## Install the skill / command
 
-### Claude Code — Command
-
-```bash
-mkdir -p .claude/commands
-curl -o .claude/commands/delegate-review.md \
-  https://raw.githubusercontent.com/alibaba/open-code-review/main/plugins/open-code-review/claude-code/commands/delegate-review.md
-```
-
 ### Any agent — Skill
 
 ```bash
@@ -177,10 +169,8 @@ Both subcommands accept `--from main` as shorthand for `--from main --to HEAD`. 
 | Mode | Who calls the LLM? | Use case |
 |------|-------------------|----------|
 | [Agent Skill](../agent-skill/) | OCR | Agent invokes `ocr review`; OCR drives the full review |
-| [Command (Claude Code)](../claude-code/) | OCR | Slash command in Claude Code; OCR drives the review |
 | **Delegation Mode** | Host agent | OCR provides scaffolding; agent drives the review |
 
 ## See Also
 
 - [Agent Skill](../agent-skill/) — OCR drives the full review on behalf of the agent.
-- [Command (Claude Code)](../claude-code/) — slash-command flavor with auto-fix.

@@ -28,14 +28,6 @@ LLM yapılandırması (`ocr config set …` veya ortam değişkenleri) gerekmez;
 
 ## Beceri / komut yükleme {#install-the-skill-command}
 
-### Claude Code — Komut {#claude-code-command}
-
-```bash
-mkdir -p .claude/commands
-curl -o .claude/commands/delegate-review.md \
-  https://raw.githubusercontent.com/alibaba/open-code-review/main/plugins/open-code-review/claude-code/commands/delegate-review.md
-```
-
 ### Herhangi bir ajan — Beceri {#any-agent-skill}
 
 ```bash
@@ -166,10 +158,8 @@ Her iki alt komut da `--from main` ifadesini `--from main --to HEAD` kısaltmas�
 | Mod | LLM'yi kim çağırır? | Kullanım alanı |
 |------|-------------------|----------|
 | [Ajan becerisi](../agent-skill/) | OCR | Ajan `ocr review` çağırır; tüm incelemeyi OCR yürütür |
-| [Komut (Claude Code)](../claude-code/) | OCR | Claude Code içinde eğik çizgi komutu; incelemeyi OCR yürütür |
 | **Görev devri modu** | Ana ajan | OCR altyapıyı sağlar; incelemeyi ajan yürütür |
 
 ## Ayrıca bakın {#see-also}
 
 - [Ajan becerisi](../agent-skill/) — OCR, ajan adına tüm incelemeyi yürütür.
-- [Komut (Claude Code)](../claude-code/) — otomatik düzeltmeli eğik çizgi komutu biçimi.
