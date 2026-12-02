@@ -28,14 +28,6 @@ LLM 設定（`ocr config set …` や環境変数）は不要です — デリ�
 
 ## Skill / Command のインストール
 
-### Claude Code — Command
-
-```bash
-mkdir -p .claude/commands
-curl -o .claude/commands/delegate-review.md \
-  https://raw.githubusercontent.com/alibaba/open-code-review/main/plugins/open-code-review/claude-code/commands/delegate-review.md
-```
-
 ### 任意のエージェント — Skill
 
 ```bash
@@ -163,10 +155,8 @@ preview の各 `(path, status)` を `reviewed` または `skipped` として記�
 | モード | LLM を呼ぶのは？ | ユースケース |
 |--------|-----------------|-------------|
 | [Agent Skill](../agent-skill/) | OCR | Agent が `ocr review` を呼び出し、OCR が完全なレビューを駆動 |
-| [Command（Claude Code）](../claude-code/) | OCR | Claude Code のスラッシュコマンド、OCR がレビューを駆動 |
 | **デリゲーションモード** | ホストエージェント | OCR がスキャフォールディングを提供、Agent がレビューを駆動 |
 
 ## 関連項目
 
 - [Agent Skill](../agent-skill/) — OCR がエージェントに代わって完全なレビューを駆動。
-- [Command（Claude Code）](../claude-code/) — スラッシュコマンド形式、自動修正付き。

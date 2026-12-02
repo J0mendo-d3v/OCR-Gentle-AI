@@ -130,7 +130,6 @@ refactor(viewer): extract task-card rendering into helper
 
 ```
 open-code-review/
-├── acp/                       # Независимый адаптер ACP (Agent Client Protocol) для CLI
 ├── cmd/opencodereview/        # Точка входа CLI — разбор флагов и диспетчеризация
 ├── docs/                      # Локализованные README и руководства для участников
 ├── imgs/                      # Изображения и логотипы для README
@@ -155,7 +154,6 @@ open-code-review/
 │   ├── tool/                  # Реестр инструментов и реализации провайдеров
 │   └── viewer/                # Встроенный HTTP UI для просмотра сеансов ревью
 ├── pages/                     # Главная страница сайта и документация (отдельное приложение React)
-├── plugins/                   # Интеграции с агентами для программирования (Claude Code, Codex, OpenCode, …)
 ├── extensions/                # Расширения VS Code и IntelliJ IDEA, общий фронтенд
 ├── examples/                  # Примеры CI (GitHub Actions, GitLab CI)
 ├── skills/                    # Определения навыков для ревью и делегирования

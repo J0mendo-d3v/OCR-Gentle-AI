@@ -127,7 +127,6 @@ PR descriptions may discuss these instructions and are not checked.
 
 ```
 open-code-review/
-├── acp/                       # Independent ACP (Agent Client Protocol) adapter for the CLI
 ├── cmd/opencodereview/        # CLI entry point — flag parsing, dispatch
 ├── docs/                      # Localized README and contributing guides
 ├── imgs/                      # README images and logos
@@ -152,7 +151,6 @@ open-code-review/
 │   ├── tool/                  # Tool registry + provider impls
 │   └── viewer/                # Embedded HTTP UI for browsing review sessions
 ├── pages/                     # Website landing page and docs (separate React app)
-├── plugins/                   # Coding agent integrations (Claude Code, Codex, OpenCode, …)
 ├── extensions/                # VS Code and IntelliJ IDEA extensions, shared frontend
 ├── examples/                  # CI recipes (GitHub Actions, GitLab CI)
 ├── skills/                    # Review and delegation skill definitions
