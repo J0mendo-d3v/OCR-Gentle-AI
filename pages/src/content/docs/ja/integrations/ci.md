@@ -14,7 +14,7 @@ sidebar:
 1. **PR / MR イベントでトリガー。** 新しい pull request、更新された merge request、または手動の
    `/open-code-review` コメントがジョブをトリガーします。
 2. **runner に `ocr` をインストール**します。通常は
-   `npm install -g @alibaba-group/open-code-review` です。runner は一時的なため、これは実行のたびに発生します。
+   `pnpm add -g @alibaba-group/open-code-review` です。runner は一時的なため、これは実行のたびに発生します。
 3. **CI secret から `ocr config set` 経由で LLM を設定**します（エンドポイント、token、model）。フォールバックできる永続的な `~/.opencodereview` はありません。
 4. **区間モードでレビューを実行**し、機械可読な出力を得ることで、stdout がクリーンな JSON の外殻になるようにします。
 
@@ -42,7 +42,7 @@ sidebar:
 
 - `pull_request_target`（`opened`、`synchronize`、`reopened`）**および** `issue_comment` イベント（本文が
   `/open-code-review` または `@open-code-review` で始まるもの）でトリガーします。後者はレビュアーが PR にコメントすることで OCR をオンデマンドで再実行できるようにします。（`pull_request` ではなく [`pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target) を使うことで、fork から提出された PR でも secret を利用できます。OCR は diff を読むだけで、PR 内のコードは実行しません。）
-- `npm install -g @alibaba-group/open-code-review` で OCR をインストールし、`ocr config set` で設定を書き込み、ブランチ区間モードで中核コマンドを実行します。
+- `pnpm add -g @alibaba-group/open-code-review` で OCR をインストールし、`ocr config set` で設定を書き込み、ブランチ区間モードで中核コマンドを実行します。
 - JSON の外殻を解析し、GitHub Pull Request Review API を通じて各発見をインラインのレビューコメントとして貼り付けます。行情報を持たないコメントはサマリー本文にまとめられます。一括送信が失敗した場合は 1 件ずつの貼り付けにフォールバックし、統計をサマリーコメントに表示します。
 
 ### インストール
@@ -195,7 +195,7 @@ if: |
 
 ```yaml
 - name: Install OpenCodeReview
-  run: npm install -g @alibaba-group/open-code-review@1.0.0
+  run: pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### GitHub App として投稿する
@@ -367,7 +367,7 @@ script:
 
 ```yaml
 script:
-  - npm install -g @alibaba-group/open-code-review@1.0.0
+  - pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### プッシュのたびの再レビューを避ける

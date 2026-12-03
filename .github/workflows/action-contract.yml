@@ -61,8 +61,11 @@ jobs:
       - name: Install release contract dependencies
         run: apt-get update && apt-get install -y jq
 
+      - name: Enable corepack
+        run: corepack enable
+
       - name: Test GitHub Actions contracts
-        run: npm run test:github-actions
+        run: pnpm run test:github-actions
 
       - name: Test launcher contracts
-        run: npm run test:launcher
+        run: pnpm run test:launcher

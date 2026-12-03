@@ -11,13 +11,13 @@ There are five supported ways to install the `ocr` CLI.
 #### Install
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 Pin a specific version:
 
 ```bash
-npm install -g @alibaba-group/open-code-review@<version>
+pnpm add -g @alibaba-group/open-code-review@<version>
 ```
 
 #### Updating
@@ -38,7 +38,7 @@ export OCR_NO_UPDATE=1
 #### Uninstalling
 
 ```bash
-npm uninstall -g @alibaba-group/open-code-review
+pnpm remove -g @alibaba-group/open-code-review
 ```
 
 ## Homebrew (macOS / Linux)

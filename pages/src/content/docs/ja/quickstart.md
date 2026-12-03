@@ -15,7 +15,7 @@ sidebar:
 ## ステップ 1 —— CLI をインストールする
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 ```bash

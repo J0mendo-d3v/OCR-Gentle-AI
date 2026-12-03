@@ -32,7 +32,7 @@ npx skills add alibaba/open-code-review --skill open-code-review
 
 > **사전 요구 사항:** 네이티브 모드에는 로컬에 설정된 OCR 모델 공급자가 필요합니다.
 > 자격 증명을 대화에 붙여 넣지 마세요. `ocr`이 없을 때의 문제 해결 절차에는
-> `npm install -g @alibaba-group/open-code-review` 설치가 포함됩니다.
+> `pnpm add -g @alibaba-group/open-code-review` 설치가 포함됩니다.
 > GitHub PR 모드에만 Python 3와 인증된 `gh`도 필요합니다. [설정](../../configuration/)을 참고하세요.
 
 ### 방법 2: 수동 복사 (시스템 전역) {#option-2-manual-copy-system-wide}

@@ -21,7 +21,7 @@ OCR 负责确定性工程（文件筛选、规则解析），宿主 Agent 使用
 需要安装 `ocr` CLI：
 
 ```bash
-which ocr || npm install -g @alibaba-group/open-code-review
+which ocr || pnpm add -g @alibaba-group/open-code-review
 ```
 
 无需配置 LLM（`ocr config set …` 或环境变量）— 委托模式在 OCR 端不调用任何 LLM。

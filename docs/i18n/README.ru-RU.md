@@ -119,7 +119,7 @@ Open Code Review — это CLI-инструмент для код-ревью н
 npx skills add alibaba/open-code-review
 ```
 
-Если `ocr` отсутствует, навыки подскажут агенту установить его с учётом разрешений среды. Можно установить заранее: `npm install -g @alibaba-group/open-code-review`. Для ручной установки скопируйте нужные папки из [`skills/`](../../skills/) в каталог навыков своего агента.
+Если `ocr` отсутствует, навыки подскажут агенту установить его с учётом разрешений среды. Можно установить заранее: `pnpm add -g @alibaba-group/open-code-review`. Для ручной установки скопируйте нужные папки из [`skills/`](../../skills/) в каталог навыков своего агента.
 
 #### 2. Выберите режим ревью
 
@@ -139,7 +139,7 @@ npx skills add alibaba/open-code-review
 #### Установка
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 После установки команда `ocr` доступна глобально.

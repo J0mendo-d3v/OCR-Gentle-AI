@@ -36,7 +36,7 @@ npx skills add alibaba/open-code-review --skill open-code-review
 > **Требования:** нативному режиму нужен локально настроенный провайдер модели
 > OCR. Не вставляйте учётные данные в разговор. Если `ocr` отсутствует, инструкции
 > по устранению ошибок описывают установку через
-> `npm install -g @alibaba-group/open-code-review`. Только режим GitHub PR также
+> `pnpm add -g @alibaba-group/open-code-review`. Только режим GitHub PR также
 > требует Python 3 и авторизованный `gh`. См. [Конфигурацию](../../configuration/).
 
 ### Вариант 2: копирование вручную (для всей системы)

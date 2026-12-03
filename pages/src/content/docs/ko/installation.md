@@ -11,13 +11,13 @@ sidebar:
 #### 설치 {#install}
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 특정 버전으로 고정:
 
 ```bash
-npm install -g @alibaba-group/open-code-review@<version>
+pnpm add -g @alibaba-group/open-code-review@<version>
 ```
 
 #### 업데이트 {#updating}
@@ -33,7 +33,7 @@ export OCR_NO_UPDATE=1
 #### 제거 {#uninstalling}
 
 ```bash
-npm uninstall -g @alibaba-group/open-code-review
+pnpm remove -g @alibaba-group/open-code-review
 ```
 
 ## Homebrew (macOS / Linux) {#homebrew-macos-linux}

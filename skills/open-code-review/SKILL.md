@@ -10,7 +10,7 @@ description: >
   open-code-review-delegate instead.
 license: Apache-2.0
 compatibility: >
-  Requires the `ocr` CLI installed (via `npm install -g
+  Requires the `ocr` CLI installed (via `pnpm add -g
   @alibaba-group/open-code-review` or GitHub release binary). Requires a
   configured supported LLM provider before first run (protocols: Anthropic,
   OpenAI Chat Completions, OpenAI Responses, AWS Bedrock).
@@ -199,7 +199,7 @@ Check the exit code, output, and stderr for failures or coverage gaps. The exit 
 
 **CLI missing or flag not recognized**
 
-- If `ocr` is not found, install the latest CLI with `npm i -g @alibaba-group/open-code-review@latest`.
+- If `ocr` is not found, install the latest CLI with `pnpm add -g @alibaba-group/open-code-review@latest`.
 - If OCR reports `unknown flag` for an option this skill uses, offer to upgrade with the same command and wait for approval. For a user-supplied option, check the spelling and subcommand first. Do not silently drop the flag.
 - After installation or an approved upgrade succeeds, rerun the original command once. If it still fails, report the error rather than retrying or changing the request.
 
