@@ -119,7 +119,7 @@ Agent Skills를 지원하고 로컬 명령을 실행할 수 있는 에이전트�
 npx skills add alibaba/open-code-review
 ```
 
-`ocr`가 없으면 스킬이 환경 권한에 따라 에이전트의 설치를 안내합니다. `npm install -g @alibaba-group/open-code-review`로 미리 설치할 수도 있습니다. 수동으로 설치하려면 [`skills/`](../../skills/)에서 필요한 폴더를 에이전트의 스킬 디렉터리에 복사하세요.
+`ocr`가 없으면 스킬이 환경 권한에 따라 에이전트의 설치를 안내합니다. `pnpm add -g @alibaba-group/open-code-review`로 미리 설치할 수도 있습니다. 수동으로 설치하려면 [`skills/`](../../skills/)에서 필요한 폴더를 에이전트의 스킬 디렉터리에 복사하세요.
 
 #### 2. 리뷰 모드 선택
 
@@ -139,7 +139,7 @@ npx skills add alibaba/open-code-review
 #### 설치
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 설치 후 `ocr` 명령을 전역에서 사용할 수 있습니다.

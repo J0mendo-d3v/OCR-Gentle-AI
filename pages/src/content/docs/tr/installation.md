@@ -11,13 +11,13 @@ sidebar:
 #### Yükleme {#install}
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 Belirli bir sürüme sabitlemek için:
 
 ```bash
-npm install -g @alibaba-group/open-code-review@<version>
+pnpm add -g @alibaba-group/open-code-review@<version>
 ```
 
 #### Güncelleme {#updating}
@@ -33,7 +33,7 @@ export OCR_NO_UPDATE=1
 #### Kaldırma {#uninstalling}
 
 ```bash
-npm uninstall -g @alibaba-group/open-code-review
+pnpm remove -g @alibaba-group/open-code-review
 ```
 
 ## Homebrew (macOS / Linux) {#homebrew-macos-linux}

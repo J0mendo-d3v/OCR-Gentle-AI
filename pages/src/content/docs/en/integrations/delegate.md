@@ -32,7 +32,7 @@ Use delegation mode when:
 The `ocr` CLI must be installed:
 
 ```bash
-which ocr || npm install -g @alibaba-group/open-code-review
+which ocr || pnpm add -g @alibaba-group/open-code-review
 ```
 
 No LLM configuration (`ocr config set …` or environment variables) is

@@ -25,25 +25,28 @@ jobs:
       - name: Trust workspace
         run: git config --global --replace-all safe.directory '*'
 
+      - name: Enable corepack
+        run: corepack enable
+
       - name: Install dependencies
         working-directory: pages
-        run: npm install
+        run: pnpm install
 
       - name: Lint
         working-directory: pages
-        run: npm run lint
+        run: pnpm run lint
 
       - name: Test
         working-directory: pages
-        run: npm test
+        run: pnpm test
 
       - name: Typecheck
         working-directory: pages
-        run: npm run typecheck
+        run: pnpm run typecheck
 
       - name: Build
         working-directory: pages
-        run: npm run build
+        run: pnpm run build
 
       - name: Smoke test
         working-directory: pages
@@ -80,4 +83,4 @@ jobs:
 
       - name: Check bundle size
         working-directory: pages
-        run: npm run size
+        run: pnpm run size

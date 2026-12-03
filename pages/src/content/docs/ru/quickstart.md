@@ -15,7 +15,7 @@ sidebar:
 ## Шаг 1. Установите CLI
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 ```bash

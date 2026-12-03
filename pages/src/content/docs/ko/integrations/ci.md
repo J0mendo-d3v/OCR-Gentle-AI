@@ -17,7 +17,7 @@ GitLab CI용입니다. 둘 다 [CLI 레퍼런스](../cli-reference/#json)에서 
 1. **PR / MR 이벤트에서 트리거.** 새 pull request, 갱신된 merge request, 또는 수동으로
    남긴 `/open-code-review` 코멘트가 작업을 시작합니다.
 2. **러너에 `ocr` 설치.** 보통
-   `npm install -g @alibaba-group/open-code-review`를 씁니다. 러너는 일회성이므로
+   `pnpm add -g @alibaba-group/open-code-review`를 씁니다. 러너는 일회성이므로
    실행할 때마다 설치합니다.
 3. **CI 시크릿으로 LLM 설정.** `ocr config set`으로 엔드포인트·토큰·모델을
    지정합니다. 러너에는 기댈 만한 `~/.opencodereview`가 남아 있지 않습니다.
@@ -61,7 +61,7 @@ GitLab은 `GITLAB_API_TOKEN`을 명시적으로 두기를 권장하지만, fork 
   (`pull_request` 대신 [`pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)을 쓰는 이유는 fork에서 올라온 PR에서도
   시크릿을 쓸 수 있게 하기 위해서입니다. OCR은 diff를 읽기만 하고 PR의 코드를
   실행하지 않습니다.)
-- `npm install -g @alibaba-group/open-code-review`로 OCR을 설치하고,
+- `pnpm add -g @alibaba-group/open-code-review`로 OCR을 설치하고,
   `ocr config set`으로 설정을 기록한 뒤, 브랜치 range 모드로 핵심 명령을 실행합니다.
 - JSON 응답을 파싱해 각 지적을 GitHub Pull Request Review API로 인라인 리뷰 코멘트로
   게시합니다. 라인 정보가 없는 코멘트는 요약 본문에 모읍니다. 일괄 등록이 실패하면
@@ -231,7 +231,7 @@ if: |
 
 ```yaml
 - name: Install OpenCodeReview
-  run: npm install -g @alibaba-group/open-code-review@1.0.0
+  run: pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### GitHub App 명의로 게시하기 {#post-under-a-github-app-identity}
@@ -419,7 +419,7 @@ script:
 
 ```yaml
 script:
-  - npm install -g @alibaba-group/open-code-review@1.0.0
+  - pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### 푸시할 때마다 다시 리뷰하지 않기 {#avoid-re-reviewing-on-every-push}

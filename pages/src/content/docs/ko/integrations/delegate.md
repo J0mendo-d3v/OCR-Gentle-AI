@@ -29,7 +29,7 @@ OCR용으로 모델 엔드포인트를 따로 설정하는 대신, 호스트 Age
 `ocr` CLI가 설치되어 있어야 합니다:
 
 ```bash
-which ocr || npm install -g @alibaba-group/open-code-review
+which ocr || pnpm add -g @alibaba-group/open-code-review
 ```
 
 LLM 설정(`ocr config set …`이나 환경 변수)은 필요 없습니다. 위임 모드에서는 OCR이

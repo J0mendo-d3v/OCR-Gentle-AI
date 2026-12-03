@@ -119,7 +119,7 @@ Run in the project you want to review, then select the skills you need and your 
 npx skills add alibaba/open-code-review
 ```
 
-The skills guide your agent to install `ocr` if it is missing, subject to your environment's permissions. You can also install it ahead of time with `npm install -g @alibaba-group/open-code-review`. For a manual installation, copy the desired folders from [`skills/`](skills/) into your agent's skill directory.
+The skills guide your agent to install `ocr` if it is missing, subject to your environment's permissions. You can also install it ahead of time with `pnpm add -g @alibaba-group/open-code-review`. For a manual installation, copy the desired folders from [`skills/`](skills/) into your agent's skill directory.
 
 #### 2. Choose a Review Mode
 
@@ -139,7 +139,7 @@ For native mode, configure a provider once with `ocr config provider` and `ocr c
 #### Install
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 After installation, the `ocr` command is available globally.

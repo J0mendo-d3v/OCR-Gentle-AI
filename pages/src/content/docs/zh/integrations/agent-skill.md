@@ -31,7 +31,7 @@ npx skills add alibaba/open-code-review --skill open-code-review
 
 > **前置条件：** 原生模式需要在本地配置 OCR 模型提供商，请勿将凭证粘贴到对话中。
 > 若缺少 `ocr`，skill 的故障排查说明包含通过
-> `npm install -g @alibaba-group/open-code-review` 安装的步骤。
+> `pnpm add -g @alibaba-group/open-code-review` 安装的步骤。
 > 只有 GitHub PR 模式还需要 Python 3 和已认证的 `gh`。见[配置](../../configuration/)。
 
 ### 方式 2：手动复制（系统级）

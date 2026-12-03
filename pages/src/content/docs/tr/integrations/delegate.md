@@ -21,7 +21,7 @@ Bu mod Claude Code, Codex, Cursor, Open Code, Qoder gibi, LLM aboneliğinin ana 
 `ocr` CLI yüklü olmalıdır:
 
 ```bash
-which ocr || npm install -g @alibaba-group/open-code-review
+which ocr || pnpm add -g @alibaba-group/open-code-review
 ```
 
 LLM yapılandırması (`ocr config set …` veya ortam değişkenleri) gerekmez; görev devri modunda OCR hiçbir LLM çağrısı yapmaz.

@@ -119,7 +119,7 @@ Becerileri Agent Skills destekleyen ve yerel komut çalıştırabilen bir ajanda
 npx skills add alibaba/open-code-review
 ```
 
-Beceriler, ortam izinlerine bağlı olarak eksikse `ocr` kurması için ajanınızı yönlendirir. Önceden `npm install -g @alibaba-group/open-code-review` ile de kurabilirsiniz. Elle kurulum için [`skills/`](../../skills/) içindeki istediğiniz klasörleri ajanınızın beceri dizinine kopyalayın.
+Beceriler, ortam izinlerine bağlı olarak eksikse `ocr` kurması için ajanınızı yönlendirir. Önceden `pnpm add -g @alibaba-group/open-code-review` ile de kurabilirsiniz. Elle kurulum için [`skills/`](../../skills/) içindeki istediğiniz klasörleri ajanınızın beceri dizinine kopyalayın.
 
 #### 2. İnceleme modunu seçin
 
@@ -139,7 +139,7 @@ Yerel OCR modu için `ocr config provider` ve `ocr config model` ile bir kez sa�
 #### Kurulum
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 Kurulumdan sonra `ocr` komutunu herhangi bir dizinde çalıştırabilirsiniz.

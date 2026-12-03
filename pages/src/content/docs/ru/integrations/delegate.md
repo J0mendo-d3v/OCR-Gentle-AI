@@ -30,7 +30,7 @@ OCR выполняет детерминированные инженерные �
 CLI `ocr` должен быть установлен:
 
 ```bash
-which ocr || npm install -g @alibaba-group/open-code-review
+which ocr || pnpm add -g @alibaba-group/open-code-review
 ```
 
 Конфигурация LLM (`ocr config set …` или переменные окружения) не требуется:

@@ -15,7 +15,7 @@ sidebar:
 ## 1단계 — CLI 설치 {#step-1-install-the-cli}
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 ```bash
