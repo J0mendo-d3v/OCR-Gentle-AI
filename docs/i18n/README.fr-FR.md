@@ -119,7 +119,7 @@ Exécutez la commande depuis le répertoire du projet que vous souhaitez examine
 npx skills add alibaba/open-code-review
 ```
 
-La compétence guide votre agent pour installer `ocr` s'il n'est pas présent, sous réserve des autorisations de votre environnement. Vous pouvez également l'installer à l'avance à l'aide de `npm install -g @alibaba-group/open-code-review`. Pour une installation manuelle, copiez les dossiers souhaités depuis [`skills/`](../../skills/) vers le répertoire des compétences de votre agent.
+La compétence guide votre agent pour installer `ocr` s'il n'est pas présent, sous réserve des autorisations de votre environnement. Vous pouvez également l'installer à l'avance à l'aide de `pnpm add -g @alibaba-group/open-code-review`. Pour une installation manuelle, copiez les dossiers souhaités depuis [`skills/`](../../skills/) vers le répertoire des compétences de votre agent.
 
 #### 2. Choisissez un mode de révision
 
@@ -139,7 +139,7 @@ Pour le mode natif, configurez un fournisseur une seule fois à l'aide de `ocr c
 #### Installer
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 Une fois l'installation terminée, la commande `ocr` est disponible au niveau global.

@@ -9,7 +9,7 @@ description: >
   with its own model provider, choose open-code-review instead.
 license: Apache-2.0
 compatibility: >
-  Requires the `ocr` CLI installed (via `npm install -g
+  Requires the `ocr` CLI installed (via `pnpm add -g
   @alibaba-group/open-code-review` or GitHub release binary). Does NOT
   require a configured LLM endpoint — delegation mode is LLM-free on the
   OCR side.
@@ -202,7 +202,7 @@ condition aborts the command. When the command reports either limit:
 
 ### Troubleshooting CLI Version Compatibility
 
-If an OCR command fails with `command not found`, install the CLI with `npm install -g @alibaba-group/open-code-review` if your environment permits, then retry the same command. If installation is not permitted, explain the prerequisite and stop; do not substitute `ocr review` or ask for an API key.
+If an OCR command fails with `command not found`, install the CLI with `pnpm add -g @alibaba-group/open-code-review` if your environment permits, then retry the same command. If installation is not permitted, explain the prerequisite and stop; do not substitute `ocr review` or ask for an API key.
 
 The `--format` flag is available in `ocr` v1.9.0 and later. The Skill and the
 installed CLI can be updated independently. If a requested `preview` or `rule`
@@ -219,5 +219,5 @@ other JSON fields must require a JSON-capable CLI instead: verify with
 `ocr --version` and upgrade when necessary:
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```

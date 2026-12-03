@@ -11,13 +11,13 @@ sidebar:
 #### Установка
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 Закрепить конкретную версию:
 
 ```bash
-npm install -g @alibaba-group/open-code-review@<version>
+pnpm add -g @alibaba-group/open-code-review@<version>
 ```
 
 #### Обновление
@@ -37,7 +37,7 @@ export OCR_NO_UPDATE=1
 #### Удаление
 
 ```bash
-npm uninstall -g @alibaba-group/open-code-review
+pnpm remove -g @alibaba-group/open-code-review
 ```
 
 ## Homebrew (macOS / Linux)

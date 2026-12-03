@@ -35,7 +35,7 @@ command to update the skill to the latest version.
 > **Prerequisites:** native mode needs an OCR model provider configured
 > locally; do not paste credentials into the conversation. If `ocr` is
 > missing, the skill's troubleshooting instructions cover installation via
-> `npm install -g @alibaba-group/open-code-review`. Only GitHub PR mode also
+> `pnpm add -g @alibaba-group/open-code-review`. Only GitHub PR mode also
 > needs Python 3 and authenticated `gh`. See [Configuration](../../configuration/).
 
 ### Option 2: Manual copy (system-wide)

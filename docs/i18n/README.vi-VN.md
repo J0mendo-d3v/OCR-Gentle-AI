@@ -116,7 +116,7 @@ Chạy trong dự án bạn muốn rà soát, sau đó chọn các skill bạn c
 npx skills add alibaba/open-code-review
 ```
 
-Các skill sẽ hướng dẫn agent của bạn cài đặt `ocr` nếu nó chưa có, tùy thuộc vào quyền của môi trường của bạn. Bạn cũng có thể cài đặt trước bằng `npm install -g @alibaba-group/open-code-review`. Để cài thủ công, hãy sao chép các thư mục mong muốn từ [`skills/`](../../skills/) vào thư mục skill của agent của bạn.
+Các skill sẽ hướng dẫn agent của bạn cài đặt `ocr` nếu nó chưa có, tùy thuộc vào quyền của môi trường của bạn. Bạn cũng có thể cài đặt trước bằng `pnpm add -g @alibaba-group/open-code-review`. Để cài thủ công, hãy sao chép các thư mục mong muốn từ [`skills/`](../../skills/) vào thư mục skill của agent của bạn.
 
 #### 2. Chọn chế độ rà soát
 
@@ -136,7 +136,7 @@ Các skill sẽ hướng dẫn agent của bạn cài đặt `ocr` nếu nó ch�
 #### Cài đặt
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 Sau khi cài đặt, lệnh `ocr` có thể dùng trên toàn hệ thống.

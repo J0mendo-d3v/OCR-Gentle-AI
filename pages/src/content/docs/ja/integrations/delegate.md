@@ -21,7 +21,7 @@ OCR が確定的エンジニアリング（ファイル選択、ルール解決�
 `ocr` CLI がインストールされている必要があります：
 
 ```bash
-which ocr || npm install -g @alibaba-group/open-code-review
+which ocr || pnpm add -g @alibaba-group/open-code-review
 ```
 
 LLM 設定（`ocr config set …` や環境変数）は不要です — デリゲーションモードは OCR 側で LLM を呼び出しません。

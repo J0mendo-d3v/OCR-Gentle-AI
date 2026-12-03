@@ -19,7 +19,7 @@ implementations of it:
    merge request, or a manual `/open-code-review` comment kicks off
    the job.
 2. **Install `ocr`** in the runner, typically
-   `npm install -g @alibaba-group/open-code-review`. The runner is
+   `pnpm add -g @alibaba-group/open-code-review`. The runner is
    ephemeral, so this happens on every run.
 3. **Configure the LLM** from CI secrets via `ocr config set`
    (endpoint, token, model). There is no persisted
@@ -67,7 +67,7 @@ The upstream workflow lives at
   ([`pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target) is used instead of `pull_request` so that
   secrets are available even for PRs opened from forks; OCR only reads
   the diff and does not execute code from the PR.)
-- Installs OCR via `npm install -g @alibaba-group/open-code-review`,
+- Installs OCR via `pnpm add -g @alibaba-group/open-code-review`,
   writes config with `ocr config set`, then runs the core command in
   branch-range mode.
 - Parses the JSON envelope and posts each finding as an inline review
@@ -244,7 +244,7 @@ The default workflow installs the latest published version. To pin:
 
 ```yaml
 - name: Install OpenCodeReview
-  run: npm install -g @alibaba-group/open-code-review@1.0.0
+  run: pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### Post under a GitHub App identity
@@ -441,7 +441,7 @@ See [Review Rules](../../review-rules/) for the rule schema.
 
 ```yaml
 script:
-  - npm install -g @alibaba-group/open-code-review@1.0.0
+  - pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### Avoid re-reviewing on every push

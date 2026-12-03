@@ -119,7 +119,7 @@ Agent Skillsに対応しローカルコマンドを実行できるエージェ�
 npx skills add alibaba/open-code-review
 ```
 
-`ocr` がなければ、スキルは環境の権限に従ってエージェントにインストールを案内します。事前に `npm install -g @alibaba-group/open-code-review` を実行しても構いません。[`skills/`](../../skills/) 内の必要なフォルダーをエージェントのスキルディレクトリにコピーして手動でインストールすることもできます。
+`ocr` がなければ、スキルは環境の権限に従ってエージェントにインストールを案内します。事前に `pnpm add -g @alibaba-group/open-code-review` を実行しても構いません。[`skills/`](../../skills/) 内の必要なフォルダーをエージェントのスキルディレクトリにコピーして手動でインストールすることもできます。
 
 #### 2. レビューモードを選択
 
@@ -139,7 +139,7 @@ npx skills add alibaba/open-code-review
 #### インストール
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 インストール後、`ocr`コマンドがグローバルに利用可能になります。

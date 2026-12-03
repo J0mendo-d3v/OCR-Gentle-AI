@@ -11,7 +11,7 @@ OCR'ı her Pull Request veya Merge Request üzerinde çalıştırın. Ana depo, 
 Bu sayfadaki tüm örnekler aynı düzeni izler. Aşağıdaki GitHub Actions ve GitLab CI bölümleri bunun somut uygulamalarıdır:
 
 1. **PR / MR olayıyla tetikleme.** Yeni pull request, güncellenen merge request veya elle yazılan `/open-code-review` yorumu işi başlatır.
-2. **Çalıştırıcıya `ocr` yükleme.** Genellikle `npm install -g @alibaba-group/open-code-review` kullanılır. Çalıştırıcı geçici olduğundan her çalıştırmada yüklenir.
+2. **Çalıştırıcıya `ocr` yükleme.** Genellikle `pnpm add -g @alibaba-group/open-code-review` kullanılır. Çalıştırıcı geçici olduğundan her çalıştırmada yüklenir.
 3. **CI sırlarından LLM yapılandırma.** `ocr config set` ile uç nokta, token ve model ayarlanır; başvurulabilecek kalıcı `~/.opencodereview` yoktur.
 4. **Makine tarafından okunabilir çıktıyla aralık incelemesi.** Böylece stdout temiz bir JSON nesnesi içerir:
 
@@ -37,7 +37,7 @@ Kaynak iş akışı: [`examples/github_actions/ocr-review.yml`](https://github.c
 ### Ne yapar? {#what-it-does}
 
 - `pull_request_target` (`opened`, `synchronize`, `reopened`) olaylarında **ve** gövdesi `/open-code-review` veya `@open-code-review` ile başlayan `issue_comment` olaylarında çalışır. Yorumla talep üzerine yeniden çalıştırılabilir. Fork PR'larında sırların erişilebilir olması için `pull_request` yerine [`pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target) kullanılır; OCR yalnızca farkı okur, PR kodunu yürütmez.
-- `npm install -g @alibaba-group/open-code-review` ile yükler, `ocr config set` ile yapılandırır ve dal aralığı kipinde inceleme yapar.
+- `pnpm add -g @alibaba-group/open-code-review` ile yükler, `ocr config set` ile yapılandırır ve dal aralığı kipinde inceleme yapar.
 - JSON'u ayrıştırır; GitHub Pull Request Review API ile bulguları satır içi yorum olarak gönderir. Satır bilgisi olmayanları özete ekler. Toplu gönderim başarısızsa tek tek dener ve istatistikleri özet yorumunda gösterir.
 
 ### Kurulum {#install}
@@ -184,7 +184,7 @@ Varsayılan akış son yayımlanan sürümü yükler. Sabitlemek için:
 
 ```yaml
 - name: Install OpenCodeReview
-  run: npm install -g @alibaba-group/open-code-review@1.0.0
+  run: pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### GitHub App kimliğiyle gönderme {#post-under-a-github-app-identity}
@@ -336,7 +336,7 @@ script:
 
 ```yaml
 script:
-  - npm install -g @alibaba-group/open-code-review@1.0.0
+  - pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### Her push'ta yeniden incelemeyi önleme {#avoid-re-reviewing-on-every-push}

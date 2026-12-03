@@ -11,13 +11,13 @@ sidebar:
 #### インストール
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 特定のバージョンに固定：
 
 ```bash
-npm install -g @alibaba-group/open-code-review@<version>
+pnpm add -g @alibaba-group/open-code-review@<version>
 ```
 
 #### 更新
@@ -37,7 +37,7 @@ export OCR_NO_UPDATE=1
 #### アンインストール
 
 ```bash
-npm uninstall -g @alibaba-group/open-code-review
+pnpm remove -g @alibaba-group/open-code-review
 ```
 
 ## Homebrew（macOS / Linux）

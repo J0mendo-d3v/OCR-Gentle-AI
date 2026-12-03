@@ -18,7 +18,7 @@ GitLab CI ниже представляют её конкретные реали
 1. **Запуск по событию PR / MR.** Новый pull request, обновлённый merge request
    или ручной комментарий `/open-code-review` запускает задачу.
 2. **Установка `ocr`** на runner, обычно командой
-   `npm install -g @alibaba-group/open-code-review`. Runner временный, поэтому
+   `pnpm add -g @alibaba-group/open-code-review`. Runner временный, поэтому
    это выполняется при каждом запуске.
 3. **Настройка LLM** из секретов CI с помощью `ocr config set` (эндпоинт,
    токен, модель). Сохранённого `~/.opencodereview`, который можно было бы
@@ -66,7 +66,7 @@ GitLab CI ниже представляют её конкретные реали
   вместо `pull_request`, чтобы секреты были доступны даже для PR из форков;
   OCR только читает diff и не выполняет код из PR.)
 - Устанавливает OCR командой
-  `npm install -g @alibaba-group/open-code-review`, записывает конфигурацию с
+  `pnpm add -g @alibaba-group/open-code-review`, записывает конфигурацию с
   помощью `ocr config set`, затем запускает основную команду в режиме диапазона
   веток.
 - Разбирает объект JSON и публикует каждое замечание как встроенный комментарий
@@ -244,7 +244,7 @@ if: |
 
 ```yaml
 - name: Install OpenCodeReview
-  run: npm install -g @alibaba-group/open-code-review@1.0.0
+  run: pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### Публикация от имени GitHub App
@@ -439,7 +439,7 @@ script:
 
 ```yaml
 script:
-  - npm install -g @alibaba-group/open-code-review@1.0.0
+  - pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### Как избежать повторного ревью при каждой отправке

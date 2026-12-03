@@ -15,7 +15,7 @@ Get your first code review running in a few minutes.
 ## Step 1 — Install the CLI
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 ```bash

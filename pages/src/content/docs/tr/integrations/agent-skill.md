@@ -22,7 +22,7 @@ npx skills add alibaba/open-code-review --skill open-code-review
 
 Beceri dizini [beceri kaynağından](https://github.com/alibaba/open-code-review/blob/main/skills/open-code-review/SKILL.md) alınarak projeye eklenir. Beceri düzenini destekleyen kodlama ajanları bir sonraki çağrıda bunu algılar. Son sürüme güncellemek için komutu yeniden çalıştırın.
 
-> **Ön koşullar:** Yerel mod, OCR model sağlayıcısının yerel olarak yapılandırılmasını gerektirir; kimlik bilgilerini sohbete yapıştırmayın. `ocr` eksikse sorun giderme adımları `npm install -g @alibaba-group/open-code-review` ile yüklemeyi açıklar. Yalnızca GitHub PR modu ayrıca Python 3 ve kimliği doğrulanmış `gh` gerektirir. [Yapılandırma](../../configuration/) sayfasına bakın.
+> **Ön koşullar:** Yerel mod, OCR model sağlayıcısının yerel olarak yapılandırılmasını gerektirir; kimlik bilgilerini sohbete yapıştırmayın. `ocr` eksikse sorun giderme adımları `pnpm add -g @alibaba-group/open-code-review` ile yüklemeyi açıklar. Yalnızca GitHub PR modu ayrıca Python 3 ve kimliği doğrulanmış `gh` gerektirir. [Yapılandırma](../../configuration/) sayfasına bakın.
 
 ### Seçenek 2: Elle kopyalama (sistem genelinde) {#option-2-manual-copy-system-wide}
 

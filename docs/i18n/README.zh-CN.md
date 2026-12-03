@@ -119,7 +119,7 @@ Open Code Review 的核心设计理念是将确定性工程与 Agent 结合，�
 npx skills add alibaba/open-code-review
 ```
 
-如果缺少 `ocr`，skills 会引导 Agent 在环境权限允许的情况下安装它。也可以提前运行 `npm install -g @alibaba-group/open-code-review`。如需手动安装，可将 [`skills/`](../../skills/) 中所需的文件夹复制到 Agent 的 skill 目录。
+如果缺少 `ocr`，skills 会引导 Agent 在环境权限允许的情况下安装它。也可以提前运行 `pnpm add -g @alibaba-group/open-code-review`。如需手动安装，可将 [`skills/`](../../skills/) 中所需的文件夹复制到 Agent 的 skill 目录。
 
 #### 2. 选择审查模式
 
@@ -139,7 +139,7 @@ npx skills add alibaba/open-code-review
 #### 安装
 
 ```bash
-npm install -g @alibaba-group/open-code-review
+pnpm add -g @alibaba-group/open-code-review
 ```
 
 安装后，`ocr` 命令即可全局使用。

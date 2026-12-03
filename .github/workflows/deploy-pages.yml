@@ -32,13 +32,16 @@ jobs:
       - name: Trust workspace
         run: git config --global --replace-all safe.directory '*'
 
+      - name: Enable corepack
+        run: corepack enable
+
       - name: Install dependencies
         working-directory: pages
-        run: npm install
+        run: pnpm install
 
       - name: Build
         working-directory: pages
-        run: npm run build
+        run: pnpm run build
 
       - name: Prepare deployment artifact
         run: |

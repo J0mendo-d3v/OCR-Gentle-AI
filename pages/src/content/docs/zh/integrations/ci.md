@@ -16,7 +16,7 @@ sidebar:
 1. **在 PR / MR 事件上触发。** 新建 pull request、更新的 merge request，或手动
    `/open-code-review` 评论触发作业。
 2. **在 runner 中安装 `ocr`**，通常是
-   `npm install -g @alibaba-group/open-code-review`。runner 是临时的，因此每次
+   `pnpm add -g @alibaba-group/open-code-review`。runner 是临时的，因此每次
    运行都发生。
 3. **从 CI secret 经 `ocr config set` 配置 LLM**（端点、token、model）。没有持久
    的 `~/.opencodereview` 可回退。
@@ -53,7 +53,7 @@ sidebar:
   以 `/open-code-review` 或 `@open-code-review` 开头——后者让评审者通过在 PR 上
    评论按需重跑 OCR。（用 [`pull_request_target`](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target) 而非 `pull_request`，使即便从
    fork 提交的 PR 也能用上 secret；OCR 只读 diff，不执行 PR 中的代码。）
-- 通过 `npm install -g @alibaba-group/open-code-review` 安装 OCR，用
+- 通过 `pnpm add -g @alibaba-group/open-code-review` 安装 OCR，用
   `ocr config set` 写配置，再以分支区间模式运行核心命令。
 - 解析 JSON 外壳并通过 GitHub Pull Request Review API 把每条发现作为内联评审评论
   张贴。无行信息的评论合并到摘要正文。若批量提交失败，回退为逐条张贴，并在摘要
@@ -219,7 +219,7 @@ if: |
 
 ```yaml
 - name: Install OpenCodeReview
-  run: npm install -g @alibaba-group/open-code-review@1.0.0
+  run: pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### 以 GitHub App 身份发布
@@ -398,7 +398,7 @@ script:
 
 ```yaml
 script:
-  - npm install -g @alibaba-group/open-code-review@1.0.0
+  - pnpm add -g @alibaba-group/open-code-review@1.0.0
 ```
 
 #### 避免每次推送都复审

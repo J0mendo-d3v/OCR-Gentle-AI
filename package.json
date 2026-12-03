@@ -41,5 +41,6 @@
   "engines": {
     "node": ">=14"
   },
+  "packageManager": "pnpm@9.15.0",
   "license": "Apache-2.0"
 }
