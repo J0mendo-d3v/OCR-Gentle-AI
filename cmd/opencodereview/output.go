@@ -349,8 +349,13 @@ type jsonLLMIdentity struct {
 	Model    string `json:"model"`
 }
 
+// reviewSchemaVersion identifies the base review JSON contract. It is always
+// present and is overridden only by the analysis variant's own version.
+const reviewSchemaVersion = "ocr.review/v1"
+
 type jsonOutput struct {
 	SchemaVersion  string                `json:"schema_version,omitempty"`
+	Replayable     *bool                 `json:"replayable,omitempty"`
 	ReviewStatus   string                `json:"review_status,omitempty"`
 	Analysis       *string               `json:"analysis,omitempty"`
 	AnalysisRaw    *string               `json:"analysis_raw,omitempty"`
@@ -377,9 +382,10 @@ type jsonOutput struct {
 
 func outputJSON(comments []model.LlmComment) error {
 	out := jsonOutput{
-		Status:    "success",
-		ToolCalls: newJSONToolCalls(nil, nil),
-		Comments:  comments,
+		SchemaVersion: reviewSchemaVersion,
+		Status:        "success",
+		ToolCalls:     newJSONToolCalls(nil, nil),
+		Comments:      comments,
 	}
 	if len(comments) == 0 {
 		out.Message = "No comments generated. Looks good to me."
@@ -397,10 +403,11 @@ func outputJSONWithWarnings(comments []model.LlmComment, warnings []agent.AgentW
 	retryReport *llm.RetryReport, groups []agent.FileGroupInfo, analysis ...*analysisOutput) error {
 	publishedWarnings := warningsForOutput(warnings, manifest)
 	payload := jsonOutput{
-		Status:   "success",
-		LLM:      llmIdentity,
-		TraceID:  traceID,
-		Comments: comments,
+		SchemaVersion: reviewSchemaVersion,
+		Status:        "success",
+		LLM:           llmIdentity,
+		TraceID:       traceID,
+		Comments:      comments,
 		Summary: &jsonSummary{
 			FilesReviewed:    filesReviewed,
 			Comments:         int64(len(comments)),
@@ -421,6 +428,8 @@ func outputJSONWithWarnings(comments []model.LlmComment, warnings []agent.AgentW
 	}
 	payload.ToolCalls = newJSONToolCalls(toolCalls, toolFailures)
 	if manifest != nil {
+		replayable := session.ReceiptableMode(manifest.Input.Mode)
+		payload.Replayable = &replayable
 		payload.Status = string(manifest.TerminalState)
 		payload.Message = manifestMessage(manifest, len(comments))
 	} else if len(comments) == 0 {
@@ -683,12 +692,13 @@ func manifestMessage(manifest *session.RunManifest, findings int) string {
 
 func outputJSONNoFiles(traceID string, llmIdentity *jsonLLMIdentity, out io.Writer) error {
 	payload := jsonOutput{
-		Status:    "skipped",
-		LLM:       llmIdentity,
-		TraceID:   traceID,
-		Message:   "No supported files changed.",
-		Comments:  []model.LlmComment{},
-		ToolCalls: newJSONToolCalls(nil, nil),
+		SchemaVersion: reviewSchemaVersion,
+		Status:        "skipped",
+		LLM:           llmIdentity,
+		TraceID:       traceID,
+		Message:       "No supported files changed.",
+		Comments:      []model.LlmComment{},
+		ToolCalls:     newJSONToolCalls(nil, nil),
 	}
 	enc := json.NewEncoder(out)
 	enc.SetIndent("", "  ")

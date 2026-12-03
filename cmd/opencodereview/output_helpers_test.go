@@ -191,6 +191,48 @@ func TestBuildDiffLines(t *testing.T) {
 	})
 }
 
+func TestBaseReviewJSONEmitsSchemaVersion(t *testing.T) {
+	t.Run("review result", func(t *testing.T) {
+		got := captureStdout(t, func() {
+			if err := outputJSONWithWarnings(nil, nil, 0, 0, 0, 0, 0, 0, 0, "", nil, nil, "", nil, "", nil, false, nil, os.Stdout, nil, nil); err != nil {
+				t.Fatalf("outputJSONWithWarnings: %v", err)
+			}
+		})
+		assertSchemaVersion(t, got, "ocr.review/v1")
+	})
+
+	t.Run("legacy json", func(t *testing.T) {
+		got := captureStdout(t, func() {
+			if err := outputJSON(nil); err != nil {
+				t.Fatalf("outputJSON: %v", err)
+			}
+		})
+		assertSchemaVersion(t, got, "ocr.review/v1")
+	})
+
+	t.Run("no files", func(t *testing.T) {
+		got := captureStdout(t, func() {
+			if err := outputJSONNoFiles("trace", nil, os.Stdout); err != nil {
+				t.Fatalf("outputJSONNoFiles: %v", err)
+			}
+		})
+		assertSchemaVersion(t, got, "ocr.review/v1")
+	})
+}
+
+func assertSchemaVersion(t *testing.T, document, want string) {
+	t.Helper()
+	var payload struct {
+		SchemaVersion string `json:"schema_version"`
+	}
+	if err := json.Unmarshal([]byte(document), &payload); err != nil {
+		t.Fatalf("unmarshal review json: %v\n%s", err, document)
+	}
+	if payload.SchemaVersion != want {
+		t.Errorf("schema_version = %q, want %q", payload.SchemaVersion, want)
+	}
+}
+
 func TestOutputJSONWithWarnings_NoCommentsSubtaskError(t *testing.T) {
 	old := os.Stdout
 	r, w, _ := os.Pipe()

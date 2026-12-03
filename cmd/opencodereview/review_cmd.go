@@ -55,6 +55,7 @@ type reviewOptions struct {
 	preview                 bool
 	analysis                bool
 	analysisMaxTokensBudget int
+	receiptPath             string
 }
 
 var reviewOpts reviewOptions
@@ -341,6 +342,18 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 		span.RecordError(resultErr)
 	}
 
+	// The attestation is written and read back before anything is published, so
+	// stdout never reports a review that has none. A failed receipt write aborts
+	// the run here, ahead of every output path.
+	if opts.receiptPath != "" {
+		if receiptErr := writeReviewReceipt(opts, manifest, diff.ResolveLineNumbers(comments, ag.Diffs())); receiptErr != nil {
+			span.SetStatus(codes.Error, receiptErr.Error())
+			span.RecordError(receiptErr)
+			q.Restore()
+			return errors.Join(resultErr, receiptErr)
+		}
+	}
+
 	// A successfully constructed manifest is publishable even when execution or
 	// session delivery failed. Emit it first, then return the independent process
 	// error so JSON consumers retain the complete coverage diagnosis.
@@ -377,6 +390,45 @@ func executeReviewContext(ctx context.Context, opts reviewOptions) (retErr error
 		return errors.Join(resultErr, emitErr)
 	}
 	return emitErr
+}
+
+// writeReviewReceipt writes the attestation requested by --receipt. A
+// workspace review has no frozen endpoints, so it writes nothing; the review
+// JSON reports replayable:false instead.
+func writeReviewReceipt(opts reviewOptions, manifest *session.RunManifest, findings []model.LlmComment) error {
+	if opts.receiptPath == "" {
+		return nil
+	}
+	mode := reviewModeFromOptions(opts)
+	if !session.ReceiptableMode(mode) {
+		return nil
+	}
+	if manifest == nil {
+		return fmt.Errorf("write receipt %s: run manifest is unavailable", opts.receiptPath)
+	}
+	if manifest.Input.Mode != mode {
+		return fmt.Errorf("write receipt %s: run manifest input mode %q does not match review mode %q", opts.receiptPath, manifest.Input.Mode, mode)
+	}
+	receipt, err := session.NewReceipt(manifest, findings, opts.background, time.Now())
+	if err != nil {
+		return fmt.Errorf("write receipt %s: %w", opts.receiptPath, err)
+	}
+	key, err := session.LoadOrCreateGateKey()
+	if err != nil {
+		return fmt.Errorf("write receipt %s: %w", opts.receiptPath, err)
+	}
+	if err := receipt.Sign(key); err != nil {
+		return fmt.Errorf("write receipt %s: %w", opts.receiptPath, err)
+	}
+	if err := session.WriteReceiptFile(opts.receiptPath, &receipt); err != nil {
+		return fmt.Errorf("write receipt %s: %w", opts.receiptPath, err)
+	}
+	// Read the attestation back so a silent write failure cannot carry the run
+	// past the point where the review is published.
+	if _, err := session.LoadReceiptFile(opts.receiptPath); err != nil {
+		return fmt.Errorf("write receipt %s: verify written receipt: %w", opts.receiptPath, err)
+	}
+	return nil
 }
 
 func resolveReviewMaxTools(templateDefault, cliValue int) int {
