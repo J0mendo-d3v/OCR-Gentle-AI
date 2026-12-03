@@ -18,11 +18,8 @@ import koMcp from './ko/mcp.md';
 import koViewer from './ko/viewer.md';
 import koTelemetry from './ko/telemetry.md';
 import koAgentSkill from './ko/integrations/agent-skill.md';
-import koClaudeCode from './ko/integrations/claude-code.md';
 import koCicd from './ko/integrations/ci.md';
 import koDelegate from './ko/integrations/delegate.md';
-import koAcp from './ko/integrations/acp.md';
-import koCopilotCli from './ko/integrations/copilot-cli.md';
 import koContributing from './ko/contributing.md';
 import koFaq from './ko/faq.md';
 
@@ -40,11 +37,8 @@ const koDocs: CompleteLocalizedDocs = {
   'viewer': koViewer,
   'telemetry': koTelemetry,
   'agent-skill': koAgentSkill,
-  'claude-code': koClaudeCode,
   'cicd': koCicd,
   'delegate': koDelegate,
-  'acp': koAcp,
-  'copilot-cli': koCopilotCli,
   'contributing': koContributing,
   'faq': koFaq,
 };

@@ -18,11 +18,8 @@ import zhMcp from './zh/mcp.md';
 import zhViewer from './zh/viewer.md';
 import zhTelemetry from './zh/telemetry.md';
 import zhAgentSkill from './zh/integrations/agent-skill.md';
-import zhClaudeCode from './zh/integrations/claude-code.md';
 import zhCicd from './zh/integrations/ci.md';
 import zhDelegate from './zh/integrations/delegate.md';
-import zhAcp from './zh/integrations/acp.md';
-import zhCopilotCli from './zh/integrations/copilot-cli.md';
 import zhContributing from './zh/contributing.md';
 import zhFaq from './zh/faq.md';
 
@@ -40,11 +37,8 @@ const zhDocs: CompleteLocalizedDocs = {
   'viewer': zhViewer,
   'telemetry': zhTelemetry,
   'agent-skill': zhAgentSkill,
-  'claude-code': zhClaudeCode,
   'cicd': zhCicd,
   'delegate': zhDelegate,
-  'acp': zhAcp,
-  'copilot-cli': zhCopilotCli,
   'contributing': zhContributing,
   'faq': zhFaq,
 };

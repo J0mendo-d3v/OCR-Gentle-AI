@@ -29,10 +29,6 @@
   <a href="#supported-platforms"><img alt="Windows" src="https://img.shields.io/badge/Windows-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="macOS" src="https://img.shields.io/badge/macOS-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="Linux" src="https://img.shields.io/badge/Linux-supported-blue.svg" /></a>
-  <a href="#supported-agents"><img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Codex" src="https://img.shields.io/badge/Codex-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Cursor" src="https://img.shields.io/badge/Cursor-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Kimi Code" src="https://img.shields.io/badge/Kimi_Code-supported-blueviolet.svg" /></a>
 </p>
 <p align="center">
   <a href="../../README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja-JP.md">日本語</a> | <a href="README.ko-KR.md">한국어</a> | <a href="README.ru-RU.md">Русский</a> | Türkçe | <a href="README.fr-FR.md">Français</a> | <a href="README.vi-VN.md">Tiếng Việt</a>
@@ -113,7 +109,7 @@ Ajanın güçlü yanları, dinamik kararlar ve dinamik bağlam getirme üzerinde
 
 ### Ajan becerileri
 
-Becerileri Claude Code, Codex, Cursor, Google Antigravity, Kimi Code veya Agent Skills destekleyen ve yerel komut çalıştırabilen başka bir ajanda kullanın. Her iki mod da **Git >= 2.41** ve **`ocr` CLI** gerektirir; yalnızca yerel OCR modu bir OCR model sağlayıcısı ister.
+Becerileri Agent Skills destekleyen ve yerel komut çalıştırabilen bir ajanda kullanın. Her iki mod da **Git >= 2.41** ve **`ocr` CLI** gerektirir; yalnızca yerel OCR modu bir OCR model sağlayıcısı ister.
 
 #### 1. Becerileri kurun
 
@@ -123,7 +119,7 @@ Becerileri Claude Code, Codex, Cursor, Google Antigravity, Kimi Code veya Agent 
 npx skills add alibaba/open-code-review
 ```
 
-Beceriler, ortam izinlerine bağlı olarak eksikse `ocr` kurması için ajanınızı yönlendirir. Önceden `npm install -g @alibaba-group/open-code-review` ile de kurabilirsiniz. Eklenti veya elle kurulum için [ajana özel kurulum kılavuzuna](../../plugins/open-code-review/README.md) bakın ya da [`skills/`](../../skills/) içindeki istediğiniz klasörleri ajanınızın beceri dizinine kopyalayın.
+Beceriler, ortam izinlerine bağlı olarak eksikse `ocr` kurması için ajanınızı yönlendirir. Önceden `npm install -g @alibaba-group/open-code-review` ile de kurabilirsiniz. Elle kurulum için [`skills/`](../../skills/) içindeki istediğiniz klasörleri ajanınızın beceri dizinine kopyalayın.
 
 #### 2. İnceleme modunu seçin
 
@@ -156,8 +152,8 @@ Diğer kurulum yolları (kurulum betiği, GitHub Release ikili dosyası, kaynakt
 
 [Görev devri modunu](https://open-codereview.ai/docs/delegate) kullanmıyorsanız kod incelemeden önce bir LLM yapılandırmalısınız.
 
-- **Modeli OCR çağırır:** `ocr review`, `/open-code-review:review` komutu ve `open-code-review` becerisi, Claude Code Team/Pro abonelik girişinizi değil OCR'ın kendi sağlayıcı ayarlarını kullanır. Kimlik doğrulama gereksinimleri sağlayıcıya bağlıdır; [Yapılandırma](https://open-codereview.ai/docs/configuration) bölümüne bakın.
-- **Modeli mevcut ajan çağırır:** `/open-code-review:delegate-review` komutu ve `open-code-review-delegate` becerisi, ajan ortamının modelini ve kimlik doğrulamasını kullanır. OCR'da ayrı LLM ayarı veya kimlik bilgisi gerekmez. [Claude Code kurulumuna](../../plugins/open-code-review/README.md#claude-code) bakın.
+- **Modeli OCR çağırır:** `ocr review` ve `open-code-review` becerisi, ana ajanınızın abonelik girişini değil OCR'ın kendi sağlayıcı ayarlarını kullanır. Kimlik doğrulama gereksinimleri sağlayıcıya bağlıdır; [Yapılandırma](https://open-codereview.ai/docs/configuration) bölümüne bakın.
+- **Modeli mevcut ajan çağırır:** `open-code-review-delegate` becerisi, ajan ortamının modelini ve kimlik doğrulamasını kullanır. OCR'da ayrı LLM ayarı veya kimlik bilgisi gerekmez.
 
 ```bash
 ocr config provider          # Yerleşik bir sağlayıcı seçin veya özel bir sağlayıcı ekleyin
@@ -215,14 +211,7 @@ Tüm belgeler **[open-codereview.ai/docs](https://open-codereview.ai/docs)** adr
 - [İnceleme kuralları](https://open-codereview.ai/docs/review-rules) — yol filtreleme ve hedeflemeyle kuralları özelleştirme
 - [Yapılandırma](https://open-codereview.ai/docs/configuration) — ayar anahtarları ve ortam değişkenleri
 - [MCP sunucusu](https://open-codereview.ai/docs/mcp) — inceleme ajanına harici araçlar ekleme
-- Kodlama ajanı entegrasyonları — kullandığınız platformu seçin
-  - [Claude Code](../../plugins/open-code-review/README.md#claude-code) — inceleme komutları sağlayan eklenti
-  - [Codex](../../plugins/open-code-review/README.md#codex) — çağrılabilir inceleme becerileri sağlayan eklenti
-  - [Cursor](../../plugins/open-code-review/README.md#cursor) — taşınabilir inceleme becerileri sağlayan eklenti
-  - [Google Antigravity](../../pages/src/content/docs/tr/integrations/agent-skill.md#google-antigravity) — yerel OCR modunu ve görev devri modunu destekleyen kod inceleme eklentisi
-  - [Kimi Code](../../plugins/open-code-review/README.md#kimi-code) — inceleme komutları ve becerileri sağlayan eklenti
-  - [OpenCode](../../plugins/open-code-review/opencode/README.md) — yerel inceleme araçları ve komutları
-  - [QCA Forward](../../plugins/open-code-review/qca/README.md) — QCA modeli ve yayıma hazır şablonla görev devri modu
+- Kodlama ajanı entegrasyonları
   - [Beceri uyumlu ajanlar](https://open-codereview.ai/docs/agent-skill) — taşınabilir ajan becerisini kurma
 - İnceleme yürütme modları — entegrasyondan sonra modeli kimin çağıracağını seçin
   - [Varsayılan (OCR yönetiminde)](https://open-codereview.ai/docs/configuration) — incelemeyi OCR, yapılandırılmış LLM ile yürütür

@@ -38,14 +38,6 @@ which ocr || npm install -g @alibaba-group/open-code-review
 
 ## Установка навыка / команды
 
-### Claude Code — команда
-
-```bash
-mkdir -p .claude/commands
-curl -o .claude/commands/delegate-review.md \
-  https://raw.githubusercontent.com/alibaba/open-code-review/main/plugins/open-code-review/claude-code/commands/delegate-review.md
-```
-
 ### Любой агент — навык
 
 ```bash
@@ -175,10 +167,8 @@ git --no-pager diff --no-ext-diff --no-textconv --no-color --output="<absolute-d
 | Режим | Кто вызывает LLM? | Сценарий использования |
 |------|-------------------|----------|
 | [Навык агента](../agent-skill/) | OCR | Агент вызывает `ocr review`; OCR управляет полным процессом ревью. |
-| [Команда (Claude Code)](../claude-code/) | OCR | Slash-команда в Claude Code; OCR управляет ревью. |
 | **Режим делегирования** | Основной агент | OCR предоставляет каркас; агент управляет ревью. |
 
 ## См. также
 
 - [Навык агента](../agent-skill/) — OCR выполняет полный процесс ревью от имени агента.
-- [Команда (Claude Code)](../claude-code/) — вариант slash-команды с автоматическим исправлением.

@@ -132,7 +132,6 @@ make build
 ### Proje yapısı
 
 ```
-├── acp/                  # CLI için ACP bağdaştırıcısı
 ├── bin/                  # NPM sarmalayıcısı
 ├── cmd/opencodereview/   # CLI giriş noktası
 ├── docs/                 # README ve CONTRIBUTING çevirileri
@@ -161,7 +160,6 @@ make build
 │   └── viewer/           # Web arayüzünde oturum görüntüleyici
 ├── npm/                  # Platforma özgü, isteğe bağlı ikili dosya paketleri
 ├── pages/                # Projenin tanıtım sitesi
-├── plugins/              # Kodlama ajanları için eklentiler
 ├── scripts/              # Kurulum, yayımlama ve denetim betikleri
 └── skills/               # Ajan becerilerinin bildirim dosyaları
 ```

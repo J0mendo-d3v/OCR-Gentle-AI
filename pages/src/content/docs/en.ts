@@ -18,11 +18,8 @@ import enMcp from './en/mcp.md';
 import enViewer from './en/viewer.md';
 import enTelemetry from './en/telemetry.md';
 import enAgentSkill from './en/integrations/agent-skill.md';
-import enClaudeCode from './en/integrations/claude-code.md';
 import enCicd from './en/integrations/ci.md';
 import enDelegate from './en/integrations/delegate.md';
-import enAcp from './en/integrations/acp.md';
-import enCopilotCli from './en/integrations/copilot-cli.md';
 import enContributing from './en/contributing.md';
 import enFaq from './en/faq.md';
 
@@ -40,11 +37,8 @@ const enDocs: CompleteLocalizedDocs = {
   'viewer': enViewer,
   'telemetry': enTelemetry,
   'agent-skill': enAgentSkill,
-  'claude-code': enClaudeCode,
   'cicd': enCicd,
   'delegate': enDelegate,
-  'acp': enAcp,
-  'copilot-cli': enCopilotCli,
   'contributing': enContributing,
   'faq': enFaq,
 };

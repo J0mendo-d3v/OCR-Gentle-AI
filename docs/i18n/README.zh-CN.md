@@ -29,10 +29,6 @@
   <a href="#supported-platforms"><img alt="Windows" src="https://img.shields.io/badge/Windows-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="macOS" src="https://img.shields.io/badge/macOS-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="Linux" src="https://img.shields.io/badge/Linux-supported-blue.svg" /></a>
-  <a href="#supported-agents"><img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Codex" src="https://img.shields.io/badge/Codex-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Cursor" src="https://img.shields.io/badge/Cursor-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Kimi Code" src="https://img.shields.io/badge/Kimi_Code-supported-blueviolet.svg" /></a>
 </p>
 <p align="center">
   <a href="../../README.md">English</a> | 简体中文 | <a href="README.ja-JP.md">日本語</a> | <a href="README.ko-KR.md">한국어</a> | <a href="README.ru-RU.md">Русский</a> | <a href="README.tr-TR.md">Türkçe</a> | <a href="README.fr-FR.md">Français</a> | <a href="README.vi-VN.md">Tiếng Việt</a>
@@ -113,7 +109,7 @@ Open Code Review 的核心设计理念是将确定性工程与 Agent 结合，�
 
 ### Agent Skills
 
-可用于 Claude Code、Codex、Cursor、Google Antigravity、Kimi Code，以及其他支持 Agent Skills 且能执行本地命令的 Agent。两种模式都需要 **Git >= 2.41** 和 **`ocr` CLI**；只有原生模式需要配置 OCR 的模型供应商。
+可用于支持 Agent Skills 且能执行本地命令的 Agent。两种模式都需要 **Git >= 2.41** 和 **`ocr` CLI**；只有原生模式需要配置 OCR 的模型供应商。
 
 #### 1. 安装 Skills
 
@@ -123,7 +119,7 @@ Open Code Review 的核心设计理念是将确定性工程与 Agent 结合，�
 npx skills add alibaba/open-code-review
 ```
 
-如果缺少 `ocr`，skills 会引导 Agent 在环境权限允许的情况下安装它。也可以提前运行 `npm install -g @alibaba-group/open-code-review`。偏好插件或手动安装？参见[各 Agent 的安装指南](../../plugins/open-code-review/README.md)，或将 [`skills/`](../../skills/) 中所需的文件夹复制到 Agent 的 skill 目录。
+如果缺少 `ocr`，skills 会引导 Agent 在环境权限允许的情况下安装它。也可以提前运行 `npm install -g @alibaba-group/open-code-review`。如需手动安装，可将 [`skills/`](../../skills/) 中所需的文件夹复制到 Agent 的 skill 目录。
 
 #### 2. 选择审查模式
 
@@ -156,8 +152,8 @@ npm install -g @alibaba-group/open-code-review
 
 在审查代码之前，必须先配置 LLM。除非你使用[委托模式](https://open-codereview.ai/docs/delegate)。
 
-- **由 OCR 调用模型：** `ocr review`、`/open-code-review:review` 命令和 `open-code-review` skill 使用 OCR 自身的供应商配置，而非你的 Claude Code Team/Pro 订阅登录。认证要求取决于供应商；参见[配置说明](https://open-codereview.ai/docs/configuration)。
-- **由宿主 agent 调用模型：** `/open-code-review:delegate-review` 命令和 `open-code-review-delegate` skill 使用宿主 agent 配置的模型和认证方式，无需在 OCR 中单独配置 LLM 或凭证。参见 [Claude Code 安装步骤](../../plugins/open-code-review/README.md#claude-code)。
+- **由 OCR 调用模型：** `ocr review` 和 `open-code-review` skill 使用 OCR 自身的供应商配置，而非你的编程 Agent 订阅登录。认证要求取决于供应商；参见[配置说明](https://open-codereview.ai/docs/configuration)。
+- **由宿主 agent 调用模型：** `open-code-review-delegate` skill 使用宿主 agent 配置的模型和认证方式，无需在 OCR 中单独配置 LLM 或凭证。
 
 ```bash
 ocr config provider          # 选择内置供应商或添加自定义供应商
@@ -215,14 +211,7 @@ ocr delegate rule src/main.go src/handler.go
 - [评审规则](https://open-codereview.ai/docs/review-rules) —— 深度定制规则进行评审，过滤路径、指定路径等
 - [配置](https://open-codereview.ai/docs/configuration) —— 配置项与环境变量
 - [MCP 服务器](https://open-codereview.ai/docs/mcp) —— 用外部工具扩展评审 agent
-- 编程 Agent 集成 —— 选择你使用的平台
-  - [Claude Code](../../plugins/open-code-review/README.md#claude-code) —— 安装包含评审斜杠命令的插件
-  - [Codex](../../plugins/open-code-review/README.md#codex) —— 安装包含可调用评审 Skill 的插件
-  - [Cursor](../../plugins/open-code-review/README.md#cursor) —— 安装包含可移植评审 Skill 的插件
-  - [Google Antigravity](../../pages/src/content/docs/zh/integrations/agent-skill.md#google-antigravity) —— 安装支持原生评审和委托评审的插件
-  - [Kimi Code](../../plugins/open-code-review/README.md#kimi-code) —— 安装包含评审斜杠命令与 Skill 的插件
-  - [OpenCode](../../plugins/open-code-review/opencode/README.md) —— 安装原生评审工具和斜杠命令
-  - [QCA Forward](../../plugins/open-code-review/qca/README.md) —— 使用 QCA 宿主模型运行委托模式，并提供可发布的模板
+- 编程 Agent 集成
   - [兼容 Skill 的 Agent](https://open-codereview.ai/docs/agent-skill) —— 安装可移植的 Agent Skill
 - 评审执行模式 —— 完成集成后，选择由哪个 LLM 执行评审
   - [默认模式（OCR 驱动）](https://open-codereview.ai/docs/configuration) —— OCR 使用其已配置的 LLM 执行评审

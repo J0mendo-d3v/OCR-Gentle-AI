@@ -32,11 +32,8 @@ const EXPECTED_SLUG_ORDER: readonly DocSlug[] = [
   'viewer',
   'telemetry',
   'agent-skill',
-  'claude-code',
   'cicd',
   'delegate',
-  'acp',
-  'copilot-cli',
   'contributing',
   'faq',
 ];

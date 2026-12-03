@@ -29,10 +29,6 @@
   <a href="#supported-platforms"><img alt="Windows" src="https://img.shields.io/badge/Windows-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="macOS" src="https://img.shields.io/badge/macOS-supported-blue.svg" /></a>
   <a href="#supported-platforms"><img alt="Linux" src="https://img.shields.io/badge/Linux-supported-blue.svg" /></a>
-  <a href="#supported-agents"><img alt="Claude Code" src="https://img.shields.io/badge/Claude_Code-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Codex" src="https://img.shields.io/badge/Codex-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Cursor" src="https://img.shields.io/badge/Cursor-supported-blueviolet.svg" /></a>
-  <a href="#supported-agents"><img alt="Kimi Code" src="https://img.shields.io/badge/Kimi_Code-supported-blueviolet.svg" /></a>
 </p>
 <p align="center">
   <a href="../../README.md">English</a> | <a href="README.zh-CN.md">简体中文</a> | <a href="README.ja-JP.md">日本語</a> | 한국어 | <a href="README.ru-RU.md">Русский</a> | <a href="README.tr-TR.md">Türkçe</a> | <a href="README.fr-FR.md">Français</a> | <a href="README.vi-VN.md">Tiếng Việt</a>
@@ -113,7 +109,7 @@ agent의 강점은 동적 판단과 동적 context 검색이 중요한 지점에
 
 ### Agent Skills
 
-Claude Code, Codex, Cursor, Google Antigravity, Kimi Code 등 Agent Skills를 지원하고 로컬 명령을 실행할 수 있는 에이전트에서 사용할 수 있습니다. 두 모드 모두 **Git >= 2.41**과 **`ocr` CLI**가 필요하며, OCR 모델 공급자 설정은 네이티브 모드에만 필요합니다.
+Agent Skills를 지원하고 로컬 명령을 실행할 수 있는 에이전트에서 사용할 수 있습니다. 두 모드 모두 **Git >= 2.41**과 **`ocr` CLI**가 필요하며, OCR 모델 공급자 설정은 네이티브 모드에만 필요합니다.
 
 #### 1. 스킬 설치
 
@@ -123,7 +119,7 @@ Claude Code, Codex, Cursor, Google Antigravity, Kimi Code 등 Agent Skills를 �
 npx skills add alibaba/open-code-review
 ```
 
-`ocr`가 없으면 스킬이 환경 권한에 따라 에이전트의 설치를 안내합니다. `npm install -g @alibaba-group/open-code-review`로 미리 설치할 수도 있습니다. 플러그인이나 수동 설치는 [에이전트별 설정 가이드](../../plugins/open-code-review/README.md)를 참고하거나, [`skills/`](../../skills/)에서 필요한 폴더를 에이전트의 스킬 디렉터리에 복사하세요.
+`ocr`가 없으면 스킬이 환경 권한에 따라 에이전트의 설치를 안내합니다. `npm install -g @alibaba-group/open-code-review`로 미리 설치할 수도 있습니다. 수동으로 설치하려면 [`skills/`](../../skills/)에서 필요한 폴더를 에이전트의 스킬 디렉터리에 복사하세요.
 
 #### 2. 리뷰 모드 선택
 
@@ -156,8 +152,8 @@ npm install -g @alibaba-group/open-code-review
 
 코드 리뷰 전에 LLM 설정이 필요합니다. [위임 모드](https://open-codereview.ai/docs/delegate)를 사용하는 경우에는 불필요합니다.
 
-- **OCR이 모델을 호출하는 경우:** `ocr review`, `/open-code-review:review` 명령, `open-code-review` 스킬은 Claude Code Team/Pro 구독 로그인이 아닌 OCR 자체의 공급자 설정을 사용합니다. 인증 요구 사항은 공급자에 따라 다릅니다. [설정 안내](https://open-codereview.ai/docs/configuration)를 참고하세요.
-- **호스트 에이전트가 모델을 호출하는 경우:** `/open-code-review:delegate-review` 명령과 `open-code-review-delegate` 스킬은 호스트 에이전트에 설정된 모델과 인증 방식을 사용합니다. OCR에 LLM이나 인증 정보를 별도로 설정할 필요는 없습니다. [Claude Code 설치 방법](../../plugins/open-code-review/README.md#claude-code)을 참고하세요.
+- **OCR이 모델을 호출하는 경우:** `ocr review`, `open-code-review` 스킬은 호스트 에이전트의 구독 로그인이 아닌 OCR 자체의 공급자 설정을 사용합니다. 인증 요구 사항은 공급자에 따라 다릅니다. [설정 안내](https://open-codereview.ai/docs/configuration)를 참고하세요.
+- **호스트 에이전트가 모델을 호출하는 경우:** `open-code-review-delegate` 스킬은 호스트 에이전트에 설정된 모델과 인증 방식을 사용합니다. OCR에 LLM이나 인증 정보를 별도로 설정할 필요는 없습니다.
 
 ```bash
 ocr config provider          # built-in provider 선택 또는 custom provider 추가
@@ -215,14 +211,7 @@ ocr delegate rule src/main.go src/handler.go
 - [리뷰 규칙](https://open-codereview.ai/docs/review-rules) — 리뷰 규칙 커스터마이징, 경로 필터링 및 타겟팅
 - [설정](https://open-codereview.ai/docs/configuration) — 설정 키와 환경 변수
 - [MCP 서버](https://open-codereview.ai/docs/mcp) — 외부 도구로 리뷰 에이전트 확장
-- 코딩 에이전트 연동 — 사용하는 플랫폼 선택
-  - [Claude Code](../../plugins/open-code-review/README.md#claude-code) — 리뷰 슬래시 명령이 포함된 플러그인 설치
-  - [Codex](../../plugins/open-code-review/README.md#codex) — 호출 가능한 리뷰 스킬이 포함된 플러그인 설치
-  - [Cursor](../../plugins/open-code-review/README.md#cursor) — 이식 가능한 리뷰 스킬이 포함된 플러그인 설치
-  - [Google Antigravity](../../pages/src/content/docs/ko/integrations/agent-skill.md#google-antigravity) — 네이티브 리뷰와 위임 리뷰를 지원하는 플러그인 설치
-  - [Kimi Code](../../plugins/open-code-review/README.md#kimi-code) — 리뷰 슬래시 명령과 스킬이 포함된 플러그인 설치
-  - [OpenCode](../../plugins/open-code-review/opencode/README.md) — 네이티브 리뷰 도구와 슬래시 명령 설치
-  - [QCA Forward](../../plugins/open-code-review/qca/README.md) — QCA 호스트 모델과 게시 가능한 템플릿으로 위임 모드 실행
+- 코딩 에이전트 연동
   - [Skill 호환 에이전트](https://open-codereview.ai/docs/agent-skill) — 이식 가능한 에이전트 스킬 설치
 - 리뷰 실행 모드 — 연동 후 리뷰를 수행할 LLM 선택
   - [기본 모드(OCR 관리)](https://open-codereview.ai/docs/configuration) — OCR이 설정된 LLM을 사용해 리뷰 수행

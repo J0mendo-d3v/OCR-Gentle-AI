@@ -16,11 +16,8 @@ export type DocSlug =
   | 'viewer'
   | 'telemetry'
   | 'agent-skill'
-  | 'claude-code'
   | 'cicd'
   | 'delegate'
-  | 'acp'
-  | 'copilot-cli'
   | 'contributing'
   | 'faq'
   | 'chatgpt-preview';
