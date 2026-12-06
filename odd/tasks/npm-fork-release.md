@@ -17,8 +17,8 @@ Fork must publish its own npm packages so `pnpm add -g` pulls OUR code (with gat
 
 ## Tasks
 
-- T1 (S1-S6, S8-S10): rename launcher surface: 7 package.json files, scripts/platform.js, bin/ocr.js, skills SKILL.md compat lines.
-- T2 (S7): release.yml runner changes only.
+- T1 (S1-S6, S8-S10): rename launcher surface: 7 package.json files, scripts/platform.js, bin/ocr.js, skills SKILL.md compat lines. DONE: commit 30301f1 (S9 broadened mid-task; follow-up included).
+- T2 (S7): release.yml runner changes only. DONE: commit 5a8a324 (incl. stale-comment wording pass).
 - T3 (S3, S7): human-side npm setup (after T1/T2): create org `j0mendo-d3v`, register Trusted Publisher for every package (repo `J0mendo-d3v/OCR-Gentle-AI`, workflow `release.yml`), then tag `v0.1.0`. NOT a code change; owner decision/step.
 
 ## Log
