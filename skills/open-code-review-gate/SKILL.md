@@ -11,7 +11,7 @@ description: >
 license: Apache-2.0
 compatibility: >
   Requires the `ocr` CLI installed (via `pnpm add -g
-  @alibaba-group/open-code-review` or GitHub release binary). Producing a
+  @j0mendo-d3v/ocr-gentle-ai` or GitHub release binary). Producing a
   receipt needs a configured supported LLM provider; the gate itself never
   calls a model. The gate reads the local signing key at `$OCR_HOME/gate.key`.
 metadata:
@@ -140,7 +140,7 @@ Report the exit code, the receipt path, the attested base and head SHAs, the thr
 
 **`ocr gate` is an unknown command**
 
-The installed CLI predates this verb. Offer to upgrade with `pnpm add -g @alibaba-group/open-code-review@latest` and wait for approval, then rerun the same command once. If the verb is still missing, report that the gate is unavailable; do not substitute a bare review and call the delivery gated.
+The installed CLI predates this verb. Offer to upgrade with `pnpm add -g @j0mendo-d3v/ocr-gentle-ai@latest` and wait for approval, then rerun the same command once. If the verb is still missing, report that the gate is unavailable; do not substitute a bare review and call the delivery gated.
 
 **Exit `12` or `13` naming the gate key**
 

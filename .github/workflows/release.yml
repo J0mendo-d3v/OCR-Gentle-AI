@@ -15,7 +15,7 @@ jobs:
   verify-trusted-publishing:
     if: github.event_name == 'workflow_dispatch'
     # npm trusted publishing rejects self-hosted runners, so this job and
-    # npm-publish are cloud-hosted while the rest of the workflow is not.
+    # npm-publish must stay cloud-hosted wherever the other jobs run.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
@@ -96,7 +96,7 @@ jobs:
 
   build:
     if: github.event_name == 'push'
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
       image: golang:1.26.11
@@ -146,7 +146,7 @@ jobs:
 
   release:
     needs: build
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
@@ -249,7 +249,7 @@ jobs:
   npm-publish:
     needs: release
     # Must stay cloud-hosted: npm refuses an OIDC exchange from a self-hosted
-    # runner. The heavy build matrix above is unaffected.
+    # runner, whatever the build and release jobs above run on.
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:

@@ -1,5 +1,5 @@
 {
-  "name": "@alibaba-group/open-code-review",
+  "name": "@j0mendo-d3v/ocr-gentle-ai",
   "version": "0.0.0",
   "description": "OpenCodeReview CLI — AI-powered code review tool",
   "bin": {
@@ -21,22 +21,22 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/alibaba/open-code-review.git"
+    "url": "git+https://github.com/J0mendo-d3v/OCR-Gentle-AI.git"
   },
   "publishConfig": {
     "access": "public"
   },
   "ocrConfig": {
-    "urlPattern": "https://github.com/alibaba/open-code-review/releases/download/v{version}/opencodereview-{os}-{arch}",
-    "checksumPattern": "https://github.com/alibaba/open-code-review/releases/download/v{version}/sha256sum.txt"
+    "urlPattern": "https://github.com/J0mendo-d3v/OCR-Gentle-AI/releases/download/v{version}/opencodereview-{os}-{arch}",
+    "checksumPattern": "https://github.com/J0mendo-d3v/OCR-Gentle-AI/releases/download/v{version}/sha256sum.txt"
   },
   "optionalDependencies": {
-    "@alibaba-group/ocr-darwin-arm64": "0.0.0",
-    "@alibaba-group/ocr-darwin-x64": "0.0.0",
-    "@alibaba-group/ocr-linux-arm64": "0.0.0",
-    "@alibaba-group/ocr-linux-x64": "0.0.0",
-    "@alibaba-group/ocr-win32-arm64": "0.0.0",
-    "@alibaba-group/ocr-win32-x64": "0.0.0"
+    "@j0mendo-d3v/ocr-darwin-arm64": "0.0.0",
+    "@j0mendo-d3v/ocr-darwin-x64": "0.0.0",
+    "@j0mendo-d3v/ocr-linux-arm64": "0.0.0",
+    "@j0mendo-d3v/ocr-linux-x64": "0.0.0",
+    "@j0mendo-d3v/ocr-win32-arm64": "0.0.0",
+    "@j0mendo-d3v/ocr-win32-x64": "0.0.0"
   },
   "engines": {
     "node": ">=14"
